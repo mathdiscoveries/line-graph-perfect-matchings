@@ -24,6 +24,18 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+  - title: "Extending perfect matchings to Hamiltonian cycles in line graphs"
+    authors:
+      - "Marién Abreu"
+      - "John Baptist Gauci"
+      - "Domenico Labbate"
+      - "Giuseppe Mazzuoccolo"
+      - "Jean Paul Zerafa"
+    id: "https://doi.org/10.37236/9143"
+    type: paper
+    location: "https://arxiv.org/abs/1910.01553"
+    relationship: independently-proves
+    note: "Electron. J. Combin. 28(1) (2021), #P1.7 (arXiv:1910.01553 v2 read in full). Poses Problems 11 and 12 answered no by this package, defines the PMH-property and P3-decompositions, and records the classical P3-decomposition existence lemma (Section 2, citing Sumner 1974) proved independently here as lem_p3."
 
 related_formalizations: []
 
