@@ -7,7 +7,7 @@ authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
     orcid: "https://orcid.org/0000-0001-6221-9014"
-version: "v1.0.0"
+version: "0.1.0"
 date-released: "2026-11-30"
 license: "Apache-2.0"
 repository-code: "https://github.com/mathdiscoveries/line-graph-perfect-matchings"

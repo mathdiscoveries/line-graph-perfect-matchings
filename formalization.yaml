@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Regular Hamiltonian graphs whose line graphs have non-extendable perfect matchings"
-  description: "A graph has the PMH-property if it admits a perfect matching and every perfect matching lies in a Hamiltonian cycle. Abreu et al. (2021) ask, “Does L(G) have the PMH-property?” In Problem 11, G is an r-regular Hamiltonian graph of even size with r>= 4. In Problem 12, G is Eulerian and Hamiltonian of even size. We answer both questions in the negative. For all k_L,k_R>= 4, the simple 4-regular, Hamiltonian, Eulerian, 4-edge-connected graphs F(k_L,k_R) give counterexamples at every order n>=14. The Hamiltonian rings R_r give counterexamples of even size in every degree r>= 5 not divisible by four. Exactly 128 of the 353280 perfect matchings of L(F_14) fail to extend. Pure-kernel Lean 4 proofs cover 9/9 claims (0 sorry, 0 native_decide, standard axioms). Python independently counts the perfect matchings of L(F_14), tests every crossed and mirror matching there, and checks small family and ring instances. Degrees 8,12,16,... and the least 4-regular order remain unsettled here. No human mathematician has yet refereed the proof. Companion verification page: https://mathdiscoveries.org/results/line-graph-perfect-matchings."
+  description: "A graph has the PMH-property if it admits a perfect matching and every perfect matching lies in a Hamiltonian cycle. Abreu et al. (2021) ask, “Does L(G) have the PMH-property?” In Problem 11, G is an r-regular Hamiltonian graph of even size with r>= 4. In Problem 12, G is Eulerian and Hamiltonian of even size. We answer both questions in the negative. For all k_L,k_R>= 4, the simple 4-regular, Hamiltonian, Eulerian, 4-edge-connected graphs F(k_L,k_R) give counterexamples at every order n>=14. The Hamiltonian rings R_r give counterexamples of even size in every degree r>= 5 not divisible by four. Exactly 128 of the 353280 perfect matchings of L(F_14) fail to extend. Pure-kernel Lean 4 proofs cover 9/9 claims (0 sorry, 0 native_decide, standard axioms). Python independently counts the perfect matchings of L(F_14), tests every crossed and mirror matching there, and checks small family and ring instances. Degrees 8,12,16,... and the least 4-regular order remain unsettled here. No human mathematician has yet refereed the proof. Companion verification page: https://mathdiscoveries.org/results/line-graph-perfect-matchings"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -35,7 +35,15 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/1910.01553"
     relationship: independently-proves
-    note: "Electron. J. Combin. 28(1) (2021), #P1.7 (arXiv:1910.01553 v2 read in full). Poses Problems 11 and 12 answered no by this package, defines the PMH-property and P3-decompositions, and records the classical P3-decomposition existence lemma (Section 2, citing Sumner 1974) proved independently here as lem_p3."
+    note: "Electron. J. Combin. 28(1) (2021), #P1.7 (arXiv:1910.01553 v2 read in full). Poses Problems 11 and 12 answered no by this package, defines the PMH-property and P3-decompositions, and states without proof (Section 2, referring to Sumner 1974) the P3-decomposition existence lemma that lem_p3 proves."
+  - title: "Graphs with 1-factors"
+    authors:
+      - "David P. Sumner"
+    id: "https://doi.org/10.1090/S0002-9939-1974-0323648-6"
+    type: paper
+    location: "https://www.ams.org/journals/proc/1974-042-01/S0002-9939-1974-0323648-6/"
+    relationship: independently-proves
+    note: "Proc. Amer. Math. Soc. 42 (1974), 8–12. Shows that every connected line graph of even order has a 1-factor, which is lem_p3: a connected graph with an even number of edges has a P3-decomposition. Verified from the publisher abstract (OpenAlex and USC Scholar Commons metadata); automated full-text fetches hit publisher anti-bot challenges, so no internal corollary number is claimed here."
 
 related_formalizations: []
 

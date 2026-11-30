@@ -6,7 +6,7 @@
     }
   ],
   "title": "Regular Hamiltonian graphs whose line graphs have non-extendable perfect matchings",
-  "description": "A graph has the PMH-property if it admits a perfect matching and every perfect matching lies in a Hamiltonian cycle. Abreu et al. (2021) ask, “Does L(G) have the PMH-property?” In Problem 11, G is an r-regular Hamiltonian graph of even size with r>= 4. In Problem 12, G is Eulerian and Hamiltonian of even size. We answer both questions in the negative. For all k_L,k_R>= 4, the simple 4-regular, Hamiltonian, Eulerian, 4-edge-connected graphs F(k_L,k_R) give counterexamples at every order n>=14. The Hamiltonian rings R_r give counterexamples of even size in every degree r>= 5 not divisible by four. Exactly 128 of the 353280 perfect matchings of L(F_14) fail to extend. Pure-kernel Lean 4 proofs cover 9/9 claims (0 sorry, 0 native_decide, standard axioms). Python independently counts the perfect matchings of L(F_14), tests every crossed and mirror matching there, and checks small family and ring instances. Degrees 8,12,16,... and the least 4-regular order remain unsettled here. No human mathematician has yet refereed the proof. Companion verification page: https://mathdiscoveries.org/results/line-graph-perfect-matchings.",
+  "description": "A graph has the PMH-property if it admits a perfect matching and every perfect matching lies in a Hamiltonian cycle. Abreu et al. (2021) ask, “Does L(G) have the PMH-property?” In Problem 11, G is an r-regular Hamiltonian graph of even size with r>= 4. In Problem 12, G is Eulerian and Hamiltonian of even size. We answer both questions in the negative. For all k_L,k_R>= 4, the simple 4-regular, Hamiltonian, Eulerian, 4-edge-connected graphs F(k_L,k_R) give counterexamples at every order n>=14. The Hamiltonian rings R_r give counterexamples of even size in every degree r>= 5 not divisible by four. Exactly 128 of the 353280 perfect matchings of L(F_14) fail to extend. Pure-kernel Lean 4 proofs cover 9/9 claims (0 sorry, 0 native_decide, standard axioms). Python independently counts the perfect matchings of L(F_14), tests every crossed and mirror matching there, and checks small family and ring instances. Degrees 8,12,16,... and the least 4-regular order remain unsettled here. No human mathematician has yet refereed the proof. Companion verification page: https://mathdiscoveries.org/results/line-graph-perfect-matchings",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -29,6 +29,11 @@
     },
     {
       "identifier": "https://doi.org/10.37236/9143",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9939-1974-0323648-6",
       "relation": "references",
       "resource_type": "publication-article"
     }
