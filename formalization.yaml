@@ -43,7 +43,7 @@ sources:
     type: paper
     location: "https://www.ams.org/journals/proc/1974-042-01/S0002-9939-1974-0323648-6/"
     relationship: independently-proves
-    note: "Proc. Amer. Math. Soc. 42 (1974), 8–12. Shows that every connected line graph of even order has a 1-factor, which is lem_p3: a connected graph with an even number of edges has a P3-decomposition. Verified from the publisher abstract (OpenAlex and USC Scholar Commons metadata); automated full-text fetches hit publisher anti-bot challenges, so no internal corollary number is claimed here."
+    note: 'Proc. Amer. Math. Soc. 42 (1974), 8–12. Shows that every connected line graph of even order has a 1-factor, which is lem_p3: a connected graph with an even number of edges has a P3-decomposition. Full text unread [to check]: the free copies at the AMS and USC Scholar Commons refuse automated clients. The overlap with lem_p3 rests on the publisher abstract as indexed by OpenAlex ("the connected even order line graphs and total graphs always contain a 1-factor"), and no internal corollary number is claimed.'
 
 related_formalizations: []
 
