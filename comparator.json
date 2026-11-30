@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LineGraphPerfectMatchings.lem_p3",
+    "LineGraphPerfectMatchings.lem_paths",
+    "LineGraphPerfectMatchings.lem_run",
+    "LineGraphPerfectMatchings.lem_middle",
+    "LineGraphPerfectMatchings.thm_Fn",
+    "LineGraphPerfectMatchings.lem_cut",
+    "LineGraphPerfectMatchings.thm_ring",
+    "LineGraphPerfectMatchings.cor_problems",
+    "LineGraphPerfectMatchings.prop_f14count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

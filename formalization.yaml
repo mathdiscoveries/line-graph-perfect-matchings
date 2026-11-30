@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Regular Hamiltonian graphs whose line graphs have non-extendable perfect matchings"
+  description: "A graph has the PMH-property if it admits a perfect matching and every perfect matching lies in a Hamiltonian cycle. Abreu et al. (2021) ask, “Does L(G) have the PMH-property?” In Problem 11, G is an r-regular Hamiltonian graph of even size with r>= 4. In Problem 12, G is Eulerian and Hamiltonian of even size. We answer both questions in the negative. For all k_L,k_R>= 4, the simple 4-regular, Hamiltonian, Eulerian, 4-edge-connected graphs F(k_L,k_R) give counterexamples at every order n>=14. The Hamiltonian rings R_r give counterexamples of even size in every degree r>= 5 not divisible by four. Exactly 128 of the 353280 perfect matchings of L(F_14) fail to extend. Pure-kernel Lean 4 proofs cover 9/9 claims (0 sorry, 0 native_decide, standard axioms). Python independently counts the perfect matchings of L(F_14), tests every crossed and mirror matching there, and checks small family and ring instances. Degrees 8,12,16,... and the least 4-regular order remain unsettled here. No human mathematician has yet refereed the proof. Companion verification page: https://mathdiscoveries.org/results/line-graph-perfect-matchings."
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C70", "05C76"]
+
+sources:
+  - title: "Regular Hamiltonian graphs whose line graphs have non-extendable perfect matchings"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/line-graph-perfect-matchings"
+    type: paper
+    location: "https://mathdiscoveries.org/results/line-graph-perfect-matchings"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Pure-kernel Lean 4 + Mathlib v4.35.0 formalization of all 9 results (Theorems 1–2, Corollary 3, Proposition 4, and Lemmas 5–9) proving negative answers to Problems 11 and 12 of Abreu et al. (Electron. J. Combin. 28(1), 2021, #P1.7) via the 4-regular 4-edge-connected family F(k_L, k_R) (all orders n >= 14), the r-regular Hamiltonian ring family R_r (all r >= 5 not divisible by 4), and the exact classification of all 353,280 perfect matchings of L(F_14) (128 = 64 + 64 failing). Degrees r = 8, 12, 16, ... and the least 4-regular counterexample order are not settled here. Zero sorry, zero native_decide, strictly standard axioms."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents built and directed by Tyler B. Hughes."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: "Checked via LineGraphPerfectMatchings/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "LineGraphPerfectMatchings"
+  theorems:
+    - name: "lem_p3"
+      informal: "Lemma 5 (`lem:p3`): Every finite connected graph with an even number of edges has a P3-decomposition (a perfect matching of its line graph)."
+    - name: "lem_paths"
+      informal: "Lemma 6 (`lem:paths`): For every `k ≥ 4`, the edges of `B_k` split into two edge-disjoint Hamiltonian paths, one from `x₁` to `y₁` and one from `x₂` to `y₂`, with `{x₁, x₂} = {0, 1}` and `{y₁, y₂} = {2, 3}`."
+    - name: "lem_run"
+      informal: "Lemma 7 (`lem:run`): Let `M` have port-block form (in particular, crossed or mirror form) and let `p` be a Hamiltonian cycle of `L(F(k_L, k_R))` containing `M`. Then `E_L` forms one contiguous stretch of `p` starting with one left port pair and ending with the other, with middle edges at ports `4` and `5` just before and after; and the same holds for `E_R` with ports `8` and `9`."
+    - name: "lem_middle"
+      informal: "Lemma 8 (`lem:middle`): Under the hypotheses of Lemma 7, no Hamiltonian cycle of `L(F(k_L, k_R))` contains a perfect matching of crossed or mirror form."
+    - name: "thm_Fn"
+      informal: "Theorem 1 (`thm:Fn`): For all integers `k_L, k_R ≥ 4` with `n = k_L + k_R + 6`, `F = F(k_L, k_R)` is simple, 4-regular, Hamiltonian, Eulerian, 4-edge-connected, has `2n` edges, admits perfect matchings of both crossed and mirror form in `L(F)`, and no Hamiltonian cycle of `L(F)` contains a perfect matching of crossed or mirror form (so `L(F)` lacks the PMH-property)."
+    - name: "lem_cut"
+      informal: "Lemma 9 (`lem:cut`): Let `e, f` be distinct edges of `G` such that `G - {e, f}` has exactly two connected components with vertex sets `X` and `Y`, and suppose `G[X]` and `G[Y]` both have edges. Then every Hamiltonian cycle of `L(G)` consists of `e`, all edges of `G[X]` in one stretch, `f`, and all edges of `G[Y]` in one stretch, in this cyclic order up to reversal."
+    - name: "thm_ring"
+      informal: "Theorem 2 (`thm:ring`): For every integer `r ≥ 5` not divisible by `4`, the ring `R_r` is simple, `r`-regular, Hamiltonian, of even size, admits a hub-form perfect matching of `L(R_r)`, no Hamiltonian cycle of `L(R_r)` contains a hub-form perfect matching (so `L(R_r)` lacks the PMH-property), and when `r` is even `R_r` is also Eulerian."
+    - name: "cor_problems"
+      informal: "Corollary 3 (`cor:problems`): Problems 11 and 12 of Abreu et al. (EJC 2021) have the answer no: - Problem 11: counterexamples exist for `r = 4` on every order `n ≥ 14`, and for every `r ≥ 5` not divisible by `4`; - Problem 12: counterexamples exist (every `F(k_L, k_R)` with `k_L, k_R ≥ 4` and every `R_r` with `r ≥ 5`, `r` even, `4 ∤ r` is Eulerian, Hamiltonian, of even size, with `¬ HasPMHProperty L(G)`)."
+    - name: "prop_f14count"
+      informal: "Proposition 4 (`prop:f14count`): For `F_14 = F(4, 4)`, the line graph `L(F_14)` has exactly 353,280 perfect matchings; exactly 128 lie in no Hamiltonian cycle of `L(F_14)`, and these are precisely the matchings of crossed form (64) and mirror form (64)."
