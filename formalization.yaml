@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24691603"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/line-graph-perfect-matchings."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/line-graph-perfect-matchings."
   - title: "Extending perfect matchings to Hamiltonian cycles in line graphs"
     authors:
       - "Marién Abreu"
@@ -57,15 +57,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents built and directed by Tyler B. Hughes."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems built and directed by Tyler B. Hughes."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -97,3 +97,5 @@ alignment:
       informal: "Corollary 3 (`cor:problems`): Problems 11 and 12 of Abreu et al. (EJC 2021) have the answer no: - Problem 11: counterexamples exist for `r = 4` on every order `n ≥ 14`, and for every `r ≥ 5` not divisible by `4`; - Problem 12: counterexamples exist (every `F(k_L, k_R)` with `k_L, k_R ≥ 4` and every `R_r` with `r ≥ 5`, `r` even, `4 ∤ r` is Eulerian, Hamiltonian, of even size, with `¬ HasPMHProperty L(G)`)."
     - name: "prop_f14count"
       informal: "Proposition 4 (`prop:f14count`): For `F_14 = F(4, 4)`, the line graph `L(F_14)` has exactly 353,280 perfect matchings; exactly 128 lie in no Hamiltonian cycle of `L(F_14)`, and these are precisely the matchings of crossed form (64) and mirror form (64)."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Marién Abreu, and David P. Sumner and cited authors in sources."
