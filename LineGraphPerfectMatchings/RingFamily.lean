@@ -2009,9 +2009,14 @@ theorem cor_problems :
       ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
         G.IsRegularOfDegree r ∧ G.IsHamiltonian ∧ Even G.edgeFinset.card ∧
         (Even r → IsEulerianGraph G) ∧ ¬ HasPMHProperty G.lineGraph) ∧
-    (∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
-      G.IsHamiltonian ∧ IsEulerianGraph G ∧ Even G.edgeFinset.card ∧
-      ¬ HasPMHProperty G.lineGraph) := by
+    (∀ kL kR : ℕ, 4 ≤ kL → 4 ≤ kR →
+      (familyGraph kL kR).IsHamiltonian ∧ IsEulerianGraph (familyGraph kL kR) ∧
+      Even (familyGraph kL kR).edgeFinset.card ∧
+      ¬ HasPMHProperty (familyGraph kL kR).lineGraph) ∧
+    (∀ r : ℕ, 5 ≤ r → Even r → r % 4 ≠ 0 →
+      (ringGraph r).IsHamiltonian ∧ IsEulerianGraph (ringGraph r) ∧
+      Even (ringGraph r).edgeFinset.card ∧
+      ¬ HasPMHProperty (ringGraph r).lineGraph) := by
   have hpart1 : ∀ n : ℕ, 14 ≤ n →
       ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
         Fintype.card V = n ∧ G.IsRegularOfDegree 4 ∧ G.IsHamiltonian ∧ IsEulerianGraph G ∧
@@ -2030,11 +2035,20 @@ theorem cor_problems :
     obtain ⟨hreg, hham, hev, _, _, hnoPMH, heul⟩ := thm_ring r hr5 hr4
     exact ⟨RVert r, inferInstance, inferInstance, ringGraph r, inferInstance,
       hreg, hham, hev, heul, hnoPMH⟩
-  have hpart3 : ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
-      G.IsHamiltonian ∧ IsEulerianGraph G ∧ Even G.edgeFinset.card ∧
-      ¬ HasPMHProperty G.lineGraph := by
-    obtain ⟨V, instF, instD, G, instR, _, _, hham, heul, _, hev, hnoPMH⟩ := hpart1 14 (Nat.le_refl 14)
-    exact ⟨V, instF, instD, G, instR, hham, heul, hev, hnoPMH⟩
-  exact ⟨hpart1, hpart2, hpart3⟩
+  have hpart3 : ∀ kL kR : ℕ, 4 ≤ kL → 4 ≤ kR →
+      (familyGraph kL kR).IsHamiltonian ∧ IsEulerianGraph (familyGraph kL kR) ∧
+      Even (familyGraph kL kR).edgeFinset.card ∧
+      ¬ HasPMHProperty (familyGraph kL kR).lineGraph := by
+    intro kL kR hkL hkR
+    obtain ⟨_, _, hedge, hham, heul, _, _, _, _, hnoPMH⟩ := thm_Fn kL kR hkL hkR
+    exact ⟨hham, heul, ⟨kL + kR + 6, by omega⟩, hnoPMH⟩
+  have hpart4 : ∀ r : ℕ, 5 ≤ r → Even r → r % 4 ≠ 0 →
+      (ringGraph r).IsHamiltonian ∧ IsEulerianGraph (ringGraph r) ∧
+      Even (ringGraph r).edgeFinset.card ∧
+      ¬ HasPMHProperty (ringGraph r).lineGraph := by
+    intro r hr5 hrev hr4
+    obtain ⟨_, hham, hev, _, _, hnoPMH, heul⟩ := thm_ring r hr5 hr4
+    exact ⟨hham, heul hrev, hev, hnoPMH⟩
+  exact ⟨hpart1, hpart2, hpart3, hpart4⟩
 
 end LineGraphPerfectMatchings

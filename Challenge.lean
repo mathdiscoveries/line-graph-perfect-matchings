@@ -720,9 +720,14 @@ theorem cor_problems :
       ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
         G.IsRegularOfDegree r ∧ G.IsHamiltonian ∧ Even G.edgeFinset.card ∧
         (Even r → IsEulerianGraph G) ∧ ¬ HasPMHProperty G.lineGraph) ∧
-    (∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
-      G.IsHamiltonian ∧ IsEulerianGraph G ∧ Even G.edgeFinset.card ∧
-      ¬ HasPMHProperty G.lineGraph) := by
+    (∀ kL kR : ℕ, 4 ≤ kL → 4 ≤ kR →
+      (familyGraph kL kR).IsHamiltonian ∧ IsEulerianGraph (familyGraph kL kR) ∧
+      Even (familyGraph kL kR).edgeFinset.card ∧
+      ¬ HasPMHProperty (familyGraph kL kR).lineGraph) ∧
+    (∀ r : ℕ, 5 ≤ r → Even r → r % 4 ≠ 0 →
+      (ringGraph r).IsHamiltonian ∧ IsEulerianGraph (ringGraph r) ∧
+      Even (ringGraph r).edgeFinset.card ∧
+      ¬ HasPMHProperty (ringGraph r).lineGraph) := by
   sorry
 
 /-- Proposition 4 (`prop:f14count`): For `F_14 = F(4, 4)`, the line graph `L(F_14)` has

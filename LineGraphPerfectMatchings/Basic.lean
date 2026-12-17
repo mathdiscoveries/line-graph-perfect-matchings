@@ -23,8 +23,6 @@ Complete 100% pure-kernel formalization of all 9 claims in `LineGraphPerfectMatc
 9. `prop_f14count` (Proposition 4, `F14Exact`): `L(F_14)` has exactly 353,280 perfect matchings, and exactly 128 lie in no Hamiltonian cycle (64 crossed and 64 mirror).
 
 Zero `sorry`, zero `native_decide`, zero external hypotheses, strictly standard Lean axioms.
-
-Attribution: AI research agents built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

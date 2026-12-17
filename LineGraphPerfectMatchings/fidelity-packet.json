@@ -1,0 +1,1397 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin kL"
+            }
+          ],
+          "name": "LineGraphPerfectMatchings.FVert.left",
+          "type": "{kL kR : ℕ} → Fin kL → LineGraphPerfectMatchings.FVert kL kR"
+        },
+        {
+          "arguments": [],
+          "name": "LineGraphPerfectMatchings.FVert.portL0",
+          "type": "{kL kR : ℕ} → LineGraphPerfectMatchings.FVert kL kR"
+        },
+        {
+          "arguments": [],
+          "name": "LineGraphPerfectMatchings.FVert.portL1",
+          "type": "{kL kR : ℕ} → LineGraphPerfectMatchings.FVert kL kR"
+        },
+        {
+          "arguments": [],
+          "name": "LineGraphPerfectMatchings.FVert.mid0",
+          "type": "{kL kR : ℕ} → LineGraphPerfectMatchings.FVert kL kR"
+        },
+        {
+          "arguments": [],
+          "name": "LineGraphPerfectMatchings.FVert.mid1",
+          "type": "{kL kR : ℕ} → LineGraphPerfectMatchings.FVert kL kR"
+        },
+        {
+          "arguments": [],
+          "name": "LineGraphPerfectMatchings.FVert.portR0",
+          "type": "{kL kR : ℕ} → LineGraphPerfectMatchings.FVert kL kR"
+        },
+        {
+          "arguments": [],
+          "name": "LineGraphPerfectMatchings.FVert.portR1",
+          "type": "{kL kR : ℕ} → LineGraphPerfectMatchings.FVert kL kR"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin kR"
+            }
+          ],
+          "name": "LineGraphPerfectMatchings.FVert.right",
+          "type": "{kL kR : ℕ} → Fin kR → LineGraphPerfectMatchings.FVert kL kR"
+        }
+      ],
+      "kind": "inductive",
+      "name": "LineGraphPerfectMatchings.FVert",
+      "type": "ℕ → ℕ → Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.FVert.equivSum.eq_1",
+          "statement": "∀ (kL kR : ℕ),\n  LineGraphPerfectMatchings.FVert.equivSum kL kR =\n    {\n      toFun := fun (x : LineGraphPerfectMatchings.FVert kL kR) =>\n        match x with\n        | LineGraphPerfectMatchings.FVert.left i => Sum.inl i\n        | LineGraphPerfectMatchings.FVert.portL0 => Sum.inr (Sum.inl ⟨0, LineGraphPerfectMatchings.FVert.equivSum._proof_1⟩)\n        | LineGraphPerfectMatchings.FVert.portL1 => Sum.inr (Sum.inl ⟨1, LineGraphPerfectMatchings.FVert.equivSum._proof_2⟩)\n        | LineGraphPerfectMatchings.FVert.mid0 => Sum.inr (Sum.inl ⟨2, LineGraphPerfectMatchings.FVert.equivSum._proof_3⟩)\n        | LineGraphPerfectMatchings.FVert.mid1 => Sum.inr (Sum.inl ⟨3, LineGraphPerfectMatchings.FVert.equivSum._proof_4⟩)\n        | LineGraphPerfectMatchings.FVert.portR0 => Sum.inr (Sum.inl ⟨4, LineGraphPerfectMatchings.FVert.equivSum._proof_5⟩)\n        | LineGraphPerfectMatchings.FVert.portR1 => Sum.inr (Sum.inl ⟨5, LineGraphPerfectMatchings.FVert.equivSum._proof_6⟩)\n        | LineGraphPerfectMatchings.FVert.right i => Sum.inr (Sum.inr i),\n      invFun := fun (x : Fin kL ⊕ Fin 6 ⊕ Fin kR) =>\n        match x with\n        | Sum.inl i => LineGraphPerfectMatchings.FVert.left i\n        | Sum.inr (Sum.inl ⟨0, isLt⟩) => LineGraphPerfectMatchings.FVert.portL0\n        | Sum.inr (Sum.inl ⟨1, isLt⟩) => LineGraphPerfectMatchings.FVert.portL1\n        | Sum.inr (Sum.inl ⟨2, isLt⟩) => LineGraphPerfectMatchings.FVert.mid0\n        | Sum.inr (Sum.inl ⟨3, isLt⟩) => LineGraphPerfectMatchings.FVert.mid1\n        | Sum.inr (Sum.inl ⟨4, isLt⟩) => LineGraphPerfectMatchings.FVert.portR0\n        | Sum.inr (Sum.inl ⟨5, isLt⟩) => LineGraphPerfectMatchings.FVert.portR1\n        | Sum.inr (Sum.inr i) => LineGraphPerfectMatchings.FVert.right i,\n      left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.FVert.equivSum",
+      "type": "(kL kR : ℕ) → LineGraphPerfectMatchings.FVert kL kR ≃ Fin kL ⊕ Fin 6 ⊕ Fin kR",
+      "value": "fun (kL kR : ℕ) =>\n  {\n    toFun := fun (x : LineGraphPerfectMatchings.FVert kL kR) =>\n      match x with\n      | LineGraphPerfectMatchings.FVert.left i => Sum.inl i\n      | LineGraphPerfectMatchings.FVert.portL0 =>\n        Sum.inr (Sum.inl ⟨0, LineGraphPerfectMatchings.FVert.equivSum._proof_1⟩)\n      | LineGraphPerfectMatchings.FVert.portL1 =>\n        Sum.inr (Sum.inl ⟨1, LineGraphPerfectMatchings.FVert.equivSum._proof_2⟩)\n      | LineGraphPerfectMatchings.FVert.mid0 => Sum.inr (Sum.inl ⟨2, LineGraphPerfectMatchings.FVert.equivSum._proof_3⟩)\n      | LineGraphPerfectMatchings.FVert.mid1 => Sum.inr (Sum.inl ⟨3, LineGraphPerfectMatchings.FVert.equivSum._proof_4⟩)\n      | LineGraphPerfectMatchings.FVert.portR0 =>\n        Sum.inr (Sum.inl ⟨4, LineGraphPerfectMatchings.FVert.equivSum._proof_5⟩)\n      | LineGraphPerfectMatchings.FVert.portR1 =>\n        Sum.inr (Sum.inl ⟨5, LineGraphPerfectMatchings.FVert.equivSum._proof_6⟩)\n      | LineGraphPerfectMatchings.FVert.right i => Sum.inr (Sum.inr i),\n    invFun := fun (x : Fin kL ⊕ Fin 6 ⊕ Fin kR) =>\n      match x with\n      | Sum.inl i => LineGraphPerfectMatchings.FVert.left i\n      | Sum.inr (Sum.inl ⟨0, isLt⟩) => LineGraphPerfectMatchings.FVert.portL0\n      | Sum.inr (Sum.inl ⟨1, isLt⟩) => LineGraphPerfectMatchings.FVert.portL1\n      | Sum.inr (Sum.inl ⟨2, isLt⟩) => LineGraphPerfectMatchings.FVert.mid0\n      | Sum.inr (Sum.inl ⟨3, isLt⟩) => LineGraphPerfectMatchings.FVert.mid1\n      | Sum.inr (Sum.inl ⟨4, isLt⟩) => LineGraphPerfectMatchings.FVert.portR0\n      | Sum.inr (Sum.inl ⟨5, isLt⟩) => LineGraphPerfectMatchings.FVert.portR1\n      | Sum.inr (Sum.inr i) => LineGraphPerfectMatchings.FVert.right i,\n    left_inv := ⋯, right_inv := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.HamCycleContains",
+      "type": "{W : Type u_1} → [DecidableEq W] → {H : SimpleGraph W} → H.Subgraph → Prop",
+      "value": "fun {W : Type u_1} [DecidableEq W] {H : SimpleGraph W} (M : H.Subgraph) =>\n  ∃ (v : W) (p : H.Walk v v), p.IsHamiltonianCycle ∧ M.edgeSet ⊆ p.edgeSet"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.HasPMHProperty",
+      "type": "{W : Type u_1} → [DecidableEq W] → SimpleGraph W → Prop",
+      "value": "fun {W : Type u_1} [DecidableEq W] (H : SimpleGraph W) =>\n  (∃ (M : H.Subgraph), M.IsPerfectMatching) ∧\n    ∀ (M : H.Subgraph), M.IsPerfectMatching → LineGraphPerfectMatchings.HamCycleContains M"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.IsCrossedForm",
+      "type": "(kL kR : ℕ) → 4 ≤ kL → 4 ≤ kR → (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph → Prop",
+      "value": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph) =>\n  M.IsPerfectMatching ∧\n    M.Adj (LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL) ∧\n      M.Adj (LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL) ∧\n        M.Adj (LineGraphPerfectMatchings.rightPortEdge0 kL kR hkR)\n            (LineGraphPerfectMatchings.rightPortEdge1 kL kR hkR) ∧\n          M.Adj (LineGraphPerfectMatchings.rightPortEdge2 kL kR hkR)\n              (LineGraphPerfectMatchings.rightPortEdge3 kL kR hkR) ∧\n            M.Adj (LineGraphPerfectMatchings.midEdge46 kL kR) (LineGraphPerfectMatchings.midEdge69 kL kR) ∧\n              M.Adj (LineGraphPerfectMatchings.midEdge56 kL kR) (LineGraphPerfectMatchings.midEdge68 kL kR) ∧\n                M.Adj (LineGraphPerfectMatchings.midEdge47 kL kR) (LineGraphPerfectMatchings.midEdge78 kL kR) ∧\n                  M.Adj (LineGraphPerfectMatchings.midEdge57 kL kR) (LineGraphPerfectMatchings.midEdge79 kL kR) ∧\n                    ∀ (e₁ e₂ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet),\n                      M.Adj e₁ e₂ →\n                        (e₁ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR ↔\n                            e₂ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR) ∧\n                          (e₁ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR ↔\n                            e₂ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR)",
+      "value_typed": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph) =>\n  M.IsPerfectMatching ∧\n    M.Adj (LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL) ∧\n      M.Adj (LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL) ∧\n        M.Adj (LineGraphPerfectMatchings.rightPortEdge0 kL kR hkR)\n            (LineGraphPerfectMatchings.rightPortEdge1 kL kR hkR) ∧\n          M.Adj (LineGraphPerfectMatchings.rightPortEdge2 kL kR hkR)\n              (LineGraphPerfectMatchings.rightPortEdge3 kL kR hkR) ∧\n            M.Adj (LineGraphPerfectMatchings.midEdge46 kL kR) (LineGraphPerfectMatchings.midEdge69 kL kR) ∧\n              M.Adj (LineGraphPerfectMatchings.midEdge56 kL kR) (LineGraphPerfectMatchings.midEdge68 kL kR) ∧\n                M.Adj (LineGraphPerfectMatchings.midEdge47 kL kR) (LineGraphPerfectMatchings.midEdge78 kL kR) ∧\n                  M.Adj (LineGraphPerfectMatchings.midEdge57 kL kR) (LineGraphPerfectMatchings.midEdge79 kL kR) ∧\n                    ∀ (e₁ e₂ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)),\n                      M.Adj e₁ e₂ →\n                        (e₁ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR ↔\n                            e₂ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR) ∧\n                          (e₁ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR ↔\n                            e₂ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR)"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.IsEulerianGraph",
+      "type": "{V : Type u_1} → [DecidableEq V] → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) => ∃ (v : V) (w : G.Walk v v), w.IsEulerian"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.IsHubForm",
+      "type": "(r : ℕ) → 5 ≤ r → (LineGraphPerfectMatchings.ringGraph r).lineGraph.Subgraph → Prop",
+      "value": "fun (r : ℕ) (hr : 5 ≤ r) (M : (LineGraphPerfectMatchings.ringGraph r).lineGraph.Subgraph) =>\n  M.IsPerfectMatching ∧\n    (∀ (i : Fin (LineGraphPerfectMatchings.ringH r)),\n        M.Adj (LineGraphPerfectMatchings.ringCutEdgeIn r hr i) (LineGraphPerfectMatchings.ringCutEdgeOut r hr i)) ∧\n      ∀ (e₁ e₂ : ↑(LineGraphPerfectMatchings.ringGraph r).edgeSet),\n        M.Adj e₁ e₂ →\n          (e₁ ∈ LineGraphPerfectMatchings.ringHubEdges r ↔ e₂ ∈ LineGraphPerfectMatchings.ringHubEdges r) ∧\n            ∀ (i : Fin (LineGraphPerfectMatchings.ringH r)),\n              e₁ ∈ LineGraphPerfectMatchings.ringBlockEdges r i ↔ e₂ ∈ LineGraphPerfectMatchings.ringBlockEdges r i",
+      "value_typed": "fun (r : ℕ) (hr : 5 ≤ r) (M : (LineGraphPerfectMatchings.ringGraph r).lineGraph.Subgraph) =>\n  M.IsPerfectMatching ∧\n    (∀ (i : Fin (LineGraphPerfectMatchings.ringH r)),\n        M.Adj (LineGraphPerfectMatchings.ringCutEdgeIn r hr i) (LineGraphPerfectMatchings.ringCutEdgeOut r hr i)) ∧\n      ∀ (e₁ e₂ : (↑(LineGraphPerfectMatchings.ringGraph r).edgeSet : Type)),\n        M.Adj e₁ e₂ →\n          (e₁ ∈ LineGraphPerfectMatchings.ringHubEdges r ↔ e₂ ∈ LineGraphPerfectMatchings.ringHubEdges r) ∧\n            ∀ (i : Fin (LineGraphPerfectMatchings.ringH r)),\n              e₁ ∈ LineGraphPerfectMatchings.ringBlockEdges r i ↔ e₂ ∈ LineGraphPerfectMatchings.ringBlockEdges r i"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.IsMirrorForm",
+      "type": "(kL kR : ℕ) → 4 ≤ kL → 4 ≤ kR → (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph → Prop",
+      "value": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph) =>\n  M.IsPerfectMatching ∧\n    M.Adj (LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL) ∧\n      M.Adj (LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL) ∧\n        M.Adj (LineGraphPerfectMatchings.rightPortEdge0 kL kR hkR)\n            (LineGraphPerfectMatchings.rightPortEdge1 kL kR hkR) ∧\n          M.Adj (LineGraphPerfectMatchings.rightPortEdge2 kL kR hkR)\n              (LineGraphPerfectMatchings.rightPortEdge3 kL kR hkR) ∧\n            M.Adj (LineGraphPerfectMatchings.midEdge46 kL kR) (LineGraphPerfectMatchings.midEdge68 kL kR) ∧\n              M.Adj (LineGraphPerfectMatchings.midEdge56 kL kR) (LineGraphPerfectMatchings.midEdge69 kL kR) ∧\n                M.Adj (LineGraphPerfectMatchings.midEdge47 kL kR) (LineGraphPerfectMatchings.midEdge79 kL kR) ∧\n                  M.Adj (LineGraphPerfectMatchings.midEdge57 kL kR) (LineGraphPerfectMatchings.midEdge78 kL kR) ∧\n                    ∀ (e₁ e₂ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet),\n                      M.Adj e₁ e₂ →\n                        (e₁ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR ↔\n                            e₂ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR) ∧\n                          (e₁ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR ↔\n                            e₂ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR)",
+      "value_typed": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph) =>\n  M.IsPerfectMatching ∧\n    M.Adj (LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL) ∧\n      M.Adj (LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL) ∧\n        M.Adj (LineGraphPerfectMatchings.rightPortEdge0 kL kR hkR)\n            (LineGraphPerfectMatchings.rightPortEdge1 kL kR hkR) ∧\n          M.Adj (LineGraphPerfectMatchings.rightPortEdge2 kL kR hkR)\n              (LineGraphPerfectMatchings.rightPortEdge3 kL kR hkR) ∧\n            M.Adj (LineGraphPerfectMatchings.midEdge46 kL kR) (LineGraphPerfectMatchings.midEdge68 kL kR) ∧\n              M.Adj (LineGraphPerfectMatchings.midEdge56 kL kR) (LineGraphPerfectMatchings.midEdge69 kL kR) ∧\n                M.Adj (LineGraphPerfectMatchings.midEdge47 kL kR) (LineGraphPerfectMatchings.midEdge79 kL kR) ∧\n                  M.Adj (LineGraphPerfectMatchings.midEdge57 kL kR) (LineGraphPerfectMatchings.midEdge78 kL kR) ∧\n                    ∀ (e₁ e₂ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)),\n                      M.Adj e₁ e₂ →\n                        (e₁ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR ↔\n                            e₂ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR) ∧\n                          (e₁ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR ↔\n                            e₂ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR)"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.IsP3Decomposition",
+      "type": "{V : Type u_1} → (G : SimpleGraph V) → G.lineGraph.Subgraph → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (M : G.lineGraph.Subgraph) => M.IsPerfectMatching"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.IsPortBlockForm",
+      "type": "(kL kR : ℕ) → 4 ≤ kL → 4 ≤ kR → (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph → Prop",
+      "value": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph) =>\n  M.IsPerfectMatching ∧\n    M.Adj (LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL) ∧\n      M.Adj (LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL) ∧\n        M.Adj (LineGraphPerfectMatchings.rightPortEdge0 kL kR hkR)\n            (LineGraphPerfectMatchings.rightPortEdge1 kL kR hkR) ∧\n          M.Adj (LineGraphPerfectMatchings.rightPortEdge2 kL kR hkR)\n              (LineGraphPerfectMatchings.rightPortEdge3 kL kR hkR) ∧\n            ∀ (e₁ e₂ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet),\n              M.Adj e₁ e₂ →\n                (e₁ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR ↔\n                    e₂ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR) ∧\n                  (e₁ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR ↔\n                    e₂ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR)",
+      "value_typed": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph) =>\n  M.IsPerfectMatching ∧\n    M.Adj (LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL) ∧\n      M.Adj (LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL) (LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL) ∧\n        M.Adj (LineGraphPerfectMatchings.rightPortEdge0 kL kR hkR)\n            (LineGraphPerfectMatchings.rightPortEdge1 kL kR hkR) ∧\n          M.Adj (LineGraphPerfectMatchings.rightPortEdge2 kL kR hkR)\n              (LineGraphPerfectMatchings.rightPortEdge3 kL kR hkR) ∧\n            ∀ (e₁ e₂ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)),\n              M.Adj e₁ e₂ →\n                (e₁ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR ↔\n                    e₂ ∈ LineGraphPerfectMatchings.leftBlockEdges kL kR) ∧\n                  (e₁ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR ↔\n                    e₂ ∈ LineGraphPerfectMatchings.rightBlockEdges kL kR)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin (LineGraphPerfectMatchings.ringH r)"
+            }
+          ],
+          "name": "LineGraphPerfectMatchings.RVert.hub",
+          "type": "{r : ℕ} → Fin (LineGraphPerfectMatchings.ringH r) → LineGraphPerfectMatchings.RVert r"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin (LineGraphPerfectMatchings.ringH r)"
+            },
+            {
+              "binder": "explicit",
+              "name": "v",
+              "type": "Fin (LineGraphPerfectMatchings.ringB r)"
+            }
+          ],
+          "name": "LineGraphPerfectMatchings.RVert.blk",
+          "type": "{r : ℕ} →\n  Fin (LineGraphPerfectMatchings.ringH r) → Fin (LineGraphPerfectMatchings.ringB r) → LineGraphPerfectMatchings.RVert r"
+        }
+      ],
+      "kind": "inductive",
+      "name": "LineGraphPerfectMatchings.RVert",
+      "type": "ℕ → Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.RVert.equivSum.eq_1",
+          "statement": "∀ (r : ℕ),\n  LineGraphPerfectMatchings.RVert.equivSum r =\n    {\n      toFun := fun (x : LineGraphPerfectMatchings.RVert r) =>\n        match x with\n        | LineGraphPerfectMatchings.RVert.hub i => Sum.inl i\n        | LineGraphPerfectMatchings.RVert.blk i v => Sum.inr (i, v),\n      invFun := fun (x : Fin (LineGraphPerfectMatchings.ringH r) ⊕ Fin (LineGraphPerfectMatchings.ringH r) × Fin (LineGraphPerfectMatchings.ringB r)) =>\n        match x with\n        | Sum.inl i => LineGraphPerfectMatchings.RVert.hub i\n        | Sum.inr (i, v) => LineGraphPerfectMatchings.RVert.blk i v,\n      left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.RVert.equivSum",
+      "type": "(r : ℕ) →\n  LineGraphPerfectMatchings.RVert r ≃\n    Fin (LineGraphPerfectMatchings.ringH r) ⊕\n      Fin (LineGraphPerfectMatchings.ringH r) × Fin (LineGraphPerfectMatchings.ringB r)",
+      "value": "fun (r : ℕ) =>\n  {\n    toFun := fun (x : LineGraphPerfectMatchings.RVert r) =>\n      match x with\n      | LineGraphPerfectMatchings.RVert.hub i => Sum.inl i\n      | LineGraphPerfectMatchings.RVert.blk i v => Sum.inr (i, v),\n    invFun :=\n      fun\n        (x :\n          Fin (LineGraphPerfectMatchings.ringH r) ⊕\n            Fin (LineGraphPerfectMatchings.ringH r) × Fin (LineGraphPerfectMatchings.ringB r)) =>\n      match x with\n      | Sum.inl i => LineGraphPerfectMatchings.RVert.hub i\n      | Sum.inr (i, v) => LineGraphPerfectMatchings.RVert.blk i v,\n    left_inv := ⋯, right_inv := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.blockAdj",
+      "type": "(k : ℕ) → Fin k → Fin k → Prop",
+      "value": "fun (k : ℕ) (i j : Fin k) =>\n  i ≠ j ∧\n    (k = 4 ∨\n      ((↑j + k - ↑i) % k = 1 ∨ (↑j + k - ↑i) % k = 2 ∨ (↑i + k - ↑j) % k = 1 ∨ (↑i + k - ↑j) % k = 2) ∧\n        ¬(↑i = 0 ∧ ↑j = 1 ∨ ↑i = 1 ∧ ↑j = 0 ∨ ↑i = 2 ∧ ↑j = 3 ∨ ↑i = 3 ∧ ↑j = 2))",
+      "value_typed": "fun (k : ℕ) (i j : Fin k) =>\n  i ≠ j ∧\n    (k = 4 ∨\n      (((↑j : ℕ) + k - (↑i : ℕ)) % k = 1 ∨\n          ((↑j : ℕ) + k - (↑i : ℕ)) % k = 2 ∨ ((↑i : ℕ) + k - (↑j : ℕ)) % k = 1 ∨ ((↑i : ℕ) + k - (↑j : ℕ)) % k = 2) ∧\n        ¬((↑i : ℕ) = 0 ∧ (↑j : ℕ) = 1 ∨\n            (↑i : ℕ) = 1 ∧ (↑j : ℕ) = 0 ∨ (↑i : ℕ) = 2 ∧ (↑j : ℕ) = 3 ∨ (↑i : ℕ) = 3 ∧ (↑j : ℕ) = 2))"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.blockGraph.eq_1",
+          "statement": "∀ (k : ℕ), LineGraphPerfectMatchings.blockGraph k = { Adj := LineGraphPerfectMatchings.blockAdj k, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.blockGraph",
+      "type": "(k : ℕ) → SimpleGraph (Fin k)",
+      "value": "fun (k : ℕ) => { Adj := LineGraphPerfectMatchings.blockAdj k, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.familyAdj",
+      "type": "(kL kR : ℕ) → LineGraphPerfectMatchings.FVert kL kR → LineGraphPerfectMatchings.FVert kL kR → Prop",
+      "value": "fun (kL kR : ℕ) (x x_1 : LineGraphPerfectMatchings.FVert kL kR) =>\n  match x, x_1 with\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.left j =>\n    (LineGraphPerfectMatchings.blockGraph kL).Adj i j\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.right j =>\n    (LineGraphPerfectMatchings.blockGraph kR).Adj i j\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.left i => ↑i = 0 ∨ ↑i = 1\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL0 => ↑i = 0 ∨ ↑i = 1\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.left i => ↑i = 2 ∨ ↑i = 3\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL1 => ↑i = 2 ∨ ↑i = 3\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.right i => ↑i = 0 ∨ ↑i = 1\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR0 => ↑i = 0 ∨ ↑i = 1\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.right i => ↑i = 2 ∨ ↑i = 3\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR1 => ↑i = 2 ∨ ↑i = 3\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL0 => True\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid0 => True\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL1 => True\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid0 => True\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR0 => True\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid0 => True\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR1 => True\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid0 => True\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL0 => True\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid1 => True\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL1 => True\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid1 => True\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR0 => True\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid1 => True\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR1 => True\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid1 => True\n  | x, x_2 => False",
+      "value_typed": "fun (kL kR : ℕ) (x x_1 : LineGraphPerfectMatchings.FVert kL kR) =>\n  match x, x_1 with\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.left j =>\n    (LineGraphPerfectMatchings.blockGraph kL).Adj i j\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.right j =>\n    (LineGraphPerfectMatchings.blockGraph kR).Adj i j\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.left i => (↑i : ℕ) = 0 ∨ (↑i : ℕ) = 1\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL0 => (↑i : ℕ) = 0 ∨ (↑i : ℕ) = 1\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.left i => (↑i : ℕ) = 2 ∨ (↑i : ℕ) = 3\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL1 => (↑i : ℕ) = 2 ∨ (↑i : ℕ) = 3\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.right i => (↑i : ℕ) = 0 ∨ (↑i : ℕ) = 1\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR0 => (↑i : ℕ) = 0 ∨ (↑i : ℕ) = 1\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.right i => (↑i : ℕ) = 2 ∨ (↑i : ℕ) = 3\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR1 => (↑i : ℕ) = 2 ∨ (↑i : ℕ) = 3\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL0 => True\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid0 => True\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL1 => True\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid0 => True\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR0 => True\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid0 => True\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR1 => True\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid0 => True\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL0 => True\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid1 => True\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL1 => True\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid1 => True\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR0 => True\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid1 => True\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR1 => True\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid1 => True\n  | x, x_2 => False"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.familyGraph.eq_1",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.familyGraph kL kR = { Adj := LineGraphPerfectMatchings.familyAdj kL kR, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.familyGraph",
+      "type": "(kL kR : ℕ) → SimpleGraph (LineGraphPerfectMatchings.FVert kL kR)",
+      "value": "fun (kL kR : ℕ) => { Adj := LineGraphPerfectMatchings.familyAdj kL kR, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.hubAdj",
+      "type": "(r : ℕ) → Fin (LineGraphPerfectMatchings.ringH r) → Fin (LineGraphPerfectMatchings.ringH r) → Prop",
+      "value": "fun (r : ℕ) (i j : Fin (LineGraphPerfectMatchings.ringH r)) =>\n  i ≠ j ∧\n    (r % 4 ≠ 3 ∨\n      (↑j + LineGraphPerfectMatchings.ringH r - ↑i) % LineGraphPerfectMatchings.ringH r ≠ 1 ∧\n        (↑i + LineGraphPerfectMatchings.ringH r - ↑j) % LineGraphPerfectMatchings.ringH r ≠ 1)",
+      "value_typed": "fun (r : ℕ) (i j : Fin (LineGraphPerfectMatchings.ringH r)) =>\n  i ≠ j ∧\n    (r % 4 ≠ 3 ∨\n      ((↑j : ℕ) + LineGraphPerfectMatchings.ringH r - (↑i : ℕ)) % LineGraphPerfectMatchings.ringH r ≠ 1 ∧\n        ((↑i : ℕ) + LineGraphPerfectMatchings.ringH r - (↑j : ℕ)) % LineGraphPerfectMatchings.ringH r ≠ 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.hubGraph.eq_1",
+          "statement": "∀ (r : ℕ), LineGraphPerfectMatchings.hubGraph r = { Adj := LineGraphPerfectMatchings.hubAdj r, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.hubGraph",
+      "type": "(r : ℕ) → SimpleGraph (Fin (LineGraphPerfectMatchings.ringH r))",
+      "value": "fun (r : ℕ) => { Adj := LineGraphPerfectMatchings.hubAdj r, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "instance",
+      "name": "LineGraphPerfectMatchings.instDecidableEqFVert",
+      "type": "{kL kR : ℕ} → DecidableEq (LineGraphPerfectMatchings.FVert kL kR)",
+      "value": "fun {kL kR : ℕ} => LineGraphPerfectMatchings.instDecidableEqFVert.decEq"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_1",
+          "statement": "∀ {kL kR : ℕ} (a b : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.left a) (LineGraphPerfectMatchings.FVert.left b) = if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_2",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_3",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_4",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_5",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_6",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_7",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_8",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL) (i_1 : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.left i) (LineGraphPerfectMatchings.FVert.right i_1) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_9",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL0 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_10",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.portL0 = isTrue ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_11",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_12",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_13",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_14",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_15",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_16",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL0 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_17",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL1 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_18",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_19",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.portL1 = isTrue ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_20",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_21",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_22",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_23",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_24",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portL1 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_25",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid0 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_26",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_27",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_28",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.mid0 = isTrue ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_29",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_30",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_31",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_32",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid0 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_33",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid1 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_34",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_35",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_36",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_37",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.mid1 = isTrue ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_38",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_39",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_40",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.mid1 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_41",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR0 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_42",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_43",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_44",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_45",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_46",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.portR0 = isTrue ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_47",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_48",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR0 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_49",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR1 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_50",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_51",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_52",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_53",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_54",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_55",
+          "statement": "∀ {kL kR : ℕ}, LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.portR1 = isTrue ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_56",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq LineGraphPerfectMatchings.FVert.portR1 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_57",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR) (i_1 : Fin kL), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.right i) (LineGraphPerfectMatchings.FVert.left i_1) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_58",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_59",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_60",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_61",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_62",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_63",
+          "statement": "∀ {kL kR : ℕ} (i : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq.eq_64",
+          "statement": "∀ {kL kR : ℕ} (a b : Fin kR), LineGraphPerfectMatchings.instDecidableEqFVert.decEq (LineGraphPerfectMatchings.FVert.right a) (LineGraphPerfectMatchings.FVert.right b) = if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq",
+      "type": "{kL kR : ℕ} → (x x_1 : LineGraphPerfectMatchings.FVert kL kR) → Decidable (x = x_1)",
+      "value": "fun {kL kR : ℕ} (x x_1 : LineGraphPerfectMatchings.FVert kL kR) =>\n  match x, x_1 with\n  | LineGraphPerfectMatchings.FVert.left a, LineGraphPerfectMatchings.FVert.left b =>\n    if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.right i_1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portL0 => isTrue ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portL1 => isTrue ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.mid0 => isTrue ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.mid1 => isTrue ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portR0 => isTrue ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portR1 => isTrue ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.left i_1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right a, LineGraphPerfectMatchings.FVert.right b =>\n    if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯"
+    },
+    {
+      "kind": "instance",
+      "name": "LineGraphPerfectMatchings.instDecidableEqRVert",
+      "type": "{r : ℕ} → DecidableEq (LineGraphPerfectMatchings.RVert r)",
+      "value": "fun {r : ℕ} => LineGraphPerfectMatchings.instDecidableEqRVert.decEq"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqRVert.decEq.eq_1",
+          "statement": "∀ {r : ℕ} (a b : Fin (LineGraphPerfectMatchings.ringH r)), LineGraphPerfectMatchings.instDecidableEqRVert.decEq (LineGraphPerfectMatchings.RVert.hub a) (LineGraphPerfectMatchings.RVert.hub b) = if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqRVert.decEq.eq_2",
+          "statement": "∀ {r : ℕ} (i i_1 : Fin (LineGraphPerfectMatchings.ringH r)) (v : Fin (LineGraphPerfectMatchings.ringB r)), LineGraphPerfectMatchings.instDecidableEqRVert.decEq (LineGraphPerfectMatchings.RVert.hub i) (LineGraphPerfectMatchings.RVert.blk i_1 v) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqRVert.decEq.eq_3",
+          "statement": "∀ {r : ℕ} (i : Fin (LineGraphPerfectMatchings.ringH r)) (v : Fin (LineGraphPerfectMatchings.ringB r)) (i_1 : Fin (LineGraphPerfectMatchings.ringH r)), LineGraphPerfectMatchings.instDecidableEqRVert.decEq (LineGraphPerfectMatchings.RVert.blk i v) (LineGraphPerfectMatchings.RVert.hub i_1) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableEqRVert.decEq.eq_4",
+          "statement": "∀ {r : ℕ} (a : Fin (LineGraphPerfectMatchings.ringH r)) (a_1 : Fin (LineGraphPerfectMatchings.ringB r)) (b : Fin (LineGraphPerfectMatchings.ringH r)) (b_1 : Fin (LineGraphPerfectMatchings.ringB r)), LineGraphPerfectMatchings.instDecidableEqRVert.decEq (LineGraphPerfectMatchings.RVert.blk a a_1) (LineGraphPerfectMatchings.RVert.blk b b_1) = if h : a = b then h ▸ if h : a_1 = b_1 then h ▸ isTrue ⋯ else isFalse ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.instDecidableEqRVert.decEq",
+      "type": "{r : ℕ} → (x x_1 : LineGraphPerfectMatchings.RVert r) → Decidable (x = x_1)",
+      "value": "fun {r : ℕ} (x x_1 : LineGraphPerfectMatchings.RVert r) =>\n  match x, x_1 with\n  | LineGraphPerfectMatchings.RVert.hub a, LineGraphPerfectMatchings.RVert.hub b =>\n    if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯\n  | LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.blk i_1 v => isFalse ⋯\n  | LineGraphPerfectMatchings.RVert.blk i v, LineGraphPerfectMatchings.RVert.hub i_1 => isFalse ⋯\n  | LineGraphPerfectMatchings.RVert.blk a a_1, LineGraphPerfectMatchings.RVert.blk b b_1 =>\n    if h : a = b then h ▸ if h : a_1 = b_1 then h ▸ isTrue ⋯ else isFalse ⋯ else isFalse ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_1",
+          "statement": "∀ (kL kR : ℕ) (i j : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.left i) (LineGraphPerfectMatchings.FVert.left j) = { decide := decide (i ≠ j) && decide (kL = 4 ∨ (((↑j : ℕ) + kL - (↑i : ℕ)) % kL = 1 ∨ ((↑j : ℕ) + kL - (↑i : ℕ)) % kL = 2 ∨ ((↑i : ℕ) + kL - (↑j : ℕ)) % kL = 1 ∨ ((↑i : ℕ) + kL - (↑j : ℕ)) % kL = 2) ∧ ¬((↑i : ℕ) = 0 ∧ (↑j : ℕ) = 1 ∨ (↑i : ℕ) = 1 ∧ (↑j : ℕ) = 0 ∨ (↑i : ℕ) = 2 ∧ (↑j : ℕ) = 3 ∨ (↑i : ℕ) = 3 ∧ (↑j : ℕ) = 2)), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_2",
+          "statement": "∀ (kL kR : ℕ) (i j : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.right i) (LineGraphPerfectMatchings.FVert.right j) = { decide := decide (i ≠ j) && decide (kR = 4 ∨ (((↑j : ℕ) + kR - (↑i : ℕ)) % kR = 1 ∨ ((↑j : ℕ) + kR - (↑i : ℕ)) % kR = 2 ∨ ((↑i : ℕ) + kR - (↑j : ℕ)) % kR = 1 ∨ ((↑i : ℕ) + kR - (↑j : ℕ)) % kR = 2) ∧ ¬((↑i : ℕ) = 0 ∧ (↑j : ℕ) = 1 ∨ (↑i : ℕ) = 1 ∧ (↑j : ℕ) = 0 ∨ (↑i : ℕ) = 2 ∧ (↑j : ℕ) = 3 ∨ (↑i : ℕ) = 3 ∧ (↑j : ℕ) = 2)), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_3",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL0 (LineGraphPerfectMatchings.FVert.left i) = { decide := decide ((↑i : ℕ) = 0) || decide ((↑i : ℕ) = 1), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_4",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.portL0 = { decide := decide ((↑i : ℕ) = 0) || decide ((↑i : ℕ) = 1), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_5",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL1 (LineGraphPerfectMatchings.FVert.left i) = { decide := decide ((↑i : ℕ) = 2) || decide ((↑i : ℕ) = 3), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_6",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.portL1 = { decide := decide ((↑i : ℕ) = 2) || decide ((↑i : ℕ) = 3), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_7",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR0 (LineGraphPerfectMatchings.FVert.right i) = { decide := decide ((↑i : ℕ) = 0) || decide ((↑i : ℕ) = 1), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_8",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.portR0 = { decide := decide ((↑i : ℕ) = 0) || decide ((↑i : ℕ) = 1), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_9",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR1 (LineGraphPerfectMatchings.FVert.right i) = { decide := decide ((↑i : ℕ) = 2) || decide ((↑i : ℕ) = 3), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_10",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.portR1 = { decide := decide ((↑i : ℕ) = 2) || decide ((↑i : ℕ) = 3), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_11",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.portL0 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_12",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.mid0 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_13",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.portL1 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_14",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.mid0 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_15",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.portR0 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_16",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.mid0 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_17",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.portR1 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_18",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.mid0 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_19",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.portL0 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_20",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.mid1 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_21",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.portL1 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_22",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.mid1 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_23",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.portR0 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_24",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.mid1 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_25",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.portR1 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_26",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.mid1 = isTrue trivial"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_27",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_28",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_29",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_30",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.left i) LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_31",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL) (i_1 : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.left i) (LineGraphPerfectMatchings.FVert.right i_1) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_32",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_33",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_34",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_35",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL0 LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_36",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL0 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_37",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_38",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_39",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_40",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL1 LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_41",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portL1 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_42",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid0 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_43",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_44",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid0 LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_45",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid0 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_46",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid1 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_47",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_48",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid1 LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_49",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.mid1 (LineGraphPerfectMatchings.FVert.right i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_50",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR0 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_51",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_52",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_53",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_54",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR0 LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_55",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR1 (LineGraphPerfectMatchings.FVert.left i) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_56",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_57",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_58",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.portR0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_59",
+          "statement": "∀ (kL kR : ℕ), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR LineGraphPerfectMatchings.FVert.portR1 LineGraphPerfectMatchings.FVert.portR1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_60",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR) (i_1 : Fin kL), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.right i) (LineGraphPerfectMatchings.FVert.left i_1) = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_61",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.portL0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_62",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.portL1 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_63",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.mid0 = isFalse ⋯"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph.eq_64",
+          "statement": "∀ (kL kR : ℕ) (i : Fin kR), LineGraphPerfectMatchings.instDecidableRelFamilyGraph kL kR (LineGraphPerfectMatchings.FVert.right i) LineGraphPerfectMatchings.FVert.mid1 = isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph",
+      "type": "(kL kR : ℕ) → DecidableRel (LineGraphPerfectMatchings.familyGraph kL kR).Adj",
+      "value": "fun (kL kR : ℕ) (u v : LineGraphPerfectMatchings.FVert kL kR) =>\n  match u, v with\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.left j =>\n    {\n      decide :=\n        decide (i ≠ j) &&\n          decide\n            (kL = 4 ∨\n              ((↑j + kL - ↑i) % kL = 1 ∨ (↑j + kL - ↑i) % kL = 2 ∨ (↑i + kL - ↑j) % kL = 1 ∨ (↑i + kL - ↑j) % kL = 2) ∧\n                ¬(↑i = 0 ∧ ↑j = 1 ∨ ↑i = 1 ∧ ↑j = 0 ∨ ↑i = 2 ∧ ↑j = 3 ∨ ↑i = 3 ∧ ↑j = 2)),\n      reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.right j =>\n    {\n      decide :=\n        decide (i ≠ j) &&\n          decide\n            (kR = 4 ∨\n              ((↑j + kR - ↑i) % kR = 1 ∨ (↑j + kR - ↑i) % kR = 2 ∨ (↑i + kR - ↑j) % kR = 1 ∨ (↑i + kR - ↑j) % kR = 2) ∧\n                ¬(↑i = 0 ∧ ↑j = 1 ∨ ↑i = 1 ∧ ↑j = 0 ∨ ↑i = 2 ∧ ↑j = 3 ∨ ↑i = 3 ∧ ↑j = 2)),\n      reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.left i =>\n    { decide := decide (↑i = 0) || decide (↑i = 1), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL0 =>\n    { decide := decide (↑i = 0) || decide (↑i = 1), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.left i =>\n    { decide := decide (↑i = 2) || decide (↑i = 3), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL1 =>\n    { decide := decide (↑i = 2) || decide (↑i = 3), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.right i =>\n    { decide := decide (↑i = 0) || decide (↑i = 1), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR0 =>\n    { decide := decide (↑i = 0) || decide (↑i = 1), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.right i =>\n    { decide := decide (↑i = 2) || decide (↑i = 3), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR1 =>\n    { decide := decide (↑i = 2) || decide (↑i = 3), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.right i_1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.left i_1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯",
+      "value_typed": "fun (kL kR : ℕ) (u v : LineGraphPerfectMatchings.FVert kL kR) =>\n  match u, v with\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.left j =>\n    {\n      decide :=\n        decide (i ≠ j) &&\n          decide\n            (kL = 4 ∨\n              (((↑j : ℕ) + kL - (↑i : ℕ)) % kL = 1 ∨\n                  ((↑j : ℕ) + kL - (↑i : ℕ)) % kL = 2 ∨\n                    ((↑i : ℕ) + kL - (↑j : ℕ)) % kL = 1 ∨ ((↑i : ℕ) + kL - (↑j : ℕ)) % kL = 2) ∧\n                ¬((↑i : ℕ) = 0 ∧ (↑j : ℕ) = 1 ∨\n                    (↑i : ℕ) = 1 ∧ (↑j : ℕ) = 0 ∨ (↑i : ℕ) = 2 ∧ (↑j : ℕ) = 3 ∨ (↑i : ℕ) = 3 ∧ (↑j : ℕ) = 2)),\n      reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.right j =>\n    {\n      decide :=\n        decide (i ≠ j) &&\n          decide\n            (kR = 4 ∨\n              (((↑j : ℕ) + kR - (↑i : ℕ)) % kR = 1 ∨\n                  ((↑j : ℕ) + kR - (↑i : ℕ)) % kR = 2 ∨\n                    ((↑i : ℕ) + kR - (↑j : ℕ)) % kR = 1 ∨ ((↑i : ℕ) + kR - (↑j : ℕ)) % kR = 2) ∧\n                ¬((↑i : ℕ) = 0 ∧ (↑j : ℕ) = 1 ∨\n                    (↑i : ℕ) = 1 ∧ (↑j : ℕ) = 0 ∨ (↑i : ℕ) = 2 ∧ (↑j : ℕ) = 3 ∨ (↑i : ℕ) = 3 ∧ (↑j : ℕ) = 2)),\n      reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.left i =>\n    { decide := decide ((↑i : ℕ) = 0) || decide ((↑i : ℕ) = 1), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL0 =>\n    { decide := decide ((↑i : ℕ) = 0) || decide ((↑i : ℕ) = 1), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.left i =>\n    { decide := decide ((↑i : ℕ) = 2) || decide ((↑i : ℕ) = 3), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portL1 =>\n    { decide := decide ((↑i : ℕ) = 2) || decide ((↑i : ℕ) = 3), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.right i =>\n    { decide := decide ((↑i : ℕ) = 0) || decide ((↑i : ℕ) = 1), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR0 =>\n    { decide := decide ((↑i : ℕ) = 0) || decide ((↑i : ℕ) = 1), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.right i =>\n    { decide := decide ((↑i : ℕ) = 2) || decide ((↑i : ℕ) = 3), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portR1 =>\n    { decide := decide ((↑i : ℕ) = 2) || decide ((↑i : ℕ) = 3), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portL1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portL1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR0 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.mid1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.mid1 => isTrue trivial\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.left i, LineGraphPerfectMatchings.FVert.right i_1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.right i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.left i => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portR0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.portR1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.left i_1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portL0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.portL1 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.mid0 => isFalse ⋯\n  | LineGraphPerfectMatchings.FVert.right i, LineGraphPerfectMatchings.FVert.mid1 => isFalse ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelRingBlockGraph.eq_1",
+          "statement": "∀ (r : ℕ) (u v : Fin (LineGraphPerfectMatchings.ringB r)), LineGraphPerfectMatchings.instDecidableRelRingBlockGraph r u v = { decide := decide (u ≠ v) && decide (¬((↑u : ℕ) = 0 ∧ (↑v : ℕ) = LineGraphPerfectMatchings.ringQ r ∨ (↑u : ℕ) = LineGraphPerfectMatchings.ringQ r ∧ (↑v : ℕ) = 0) ∧ (r % 4 ≠ 3 ∨ ((↑v : ℕ) + LineGraphPerfectMatchings.ringB r - (↑u : ℕ)) % LineGraphPerfectMatchings.ringB r ≠ 1 ∧ ((↑u : ℕ) + LineGraphPerfectMatchings.ringB r - (↑v : ℕ)) % LineGraphPerfectMatchings.ringB r ≠ 1)), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "LineGraphPerfectMatchings.instDecidableRelRingBlockGraph",
+      "type": "(r : ℕ) → DecidableRel (LineGraphPerfectMatchings.ringBlockGraph r).Adj",
+      "value": "fun (r : ℕ) (u v : Fin (LineGraphPerfectMatchings.ringB r)) =>\n  {\n    decide :=\n      decide (u ≠ v) &&\n        decide\n          (¬(↑u = 0 ∧ ↑v = LineGraphPerfectMatchings.ringQ r ∨ ↑u = LineGraphPerfectMatchings.ringQ r ∧ ↑v = 0) ∧\n            (r % 4 ≠ 3 ∨\n              (↑v + LineGraphPerfectMatchings.ringB r - ↑u) % LineGraphPerfectMatchings.ringB r ≠ 1 ∧\n                (↑u + LineGraphPerfectMatchings.ringB r - ↑v) % LineGraphPerfectMatchings.ringB r ≠ 1)),\n    reflects_decide := ⋯ }",
+      "value_typed": "fun (r : ℕ) (u v : Fin (LineGraphPerfectMatchings.ringB r)) =>\n  {\n    decide :=\n      decide (u ≠ v) &&\n        decide\n          (¬((↑u : ℕ) = 0 ∧ (↑v : ℕ) = LineGraphPerfectMatchings.ringQ r ∨\n                (↑u : ℕ) = LineGraphPerfectMatchings.ringQ r ∧ (↑v : ℕ) = 0) ∧\n            (r % 4 ≠ 3 ∨\n              ((↑v : ℕ) + LineGraphPerfectMatchings.ringB r - (↑u : ℕ)) % LineGraphPerfectMatchings.ringB r ≠ 1 ∧\n                ((↑u : ℕ) + LineGraphPerfectMatchings.ringB r - (↑v : ℕ)) % LineGraphPerfectMatchings.ringB r ≠ 1)),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelRingGraph.eq_1",
+          "statement": "∀ (r : ℕ) (i j : Fin (LineGraphPerfectMatchings.ringH r)), LineGraphPerfectMatchings.instDecidableRelRingGraph r (LineGraphPerfectMatchings.RVert.hub i) (LineGraphPerfectMatchings.RVert.hub j) = { decide := decide (i ≠ j) && decide (r % 4 ≠ 3 ∨ ((↑j : ℕ) + LineGraphPerfectMatchings.ringH r - (↑i : ℕ)) % LineGraphPerfectMatchings.ringH r ≠ 1 ∧ ((↑i : ℕ) + LineGraphPerfectMatchings.ringH r - (↑j : ℕ)) % LineGraphPerfectMatchings.ringH r ≠ 1), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelRingGraph.eq_2",
+          "statement": "∀ (r : ℕ) (i : Fin (LineGraphPerfectMatchings.ringH r)) (u : Fin (LineGraphPerfectMatchings.ringB r)) (j : Fin (LineGraphPerfectMatchings.ringH r)) (v : Fin (LineGraphPerfectMatchings.ringB r)), LineGraphPerfectMatchings.instDecidableRelRingGraph r (LineGraphPerfectMatchings.RVert.blk i u) (LineGraphPerfectMatchings.RVert.blk j v) = { decide := decide (i = j) && decide ((LineGraphPerfectMatchings.ringBlockGraph r).Adj u v), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelRingGraph.eq_3",
+          "statement": "∀ (r : ℕ) (i j : Fin (LineGraphPerfectMatchings.ringH r)) (v : Fin (LineGraphPerfectMatchings.ringB r)), LineGraphPerfectMatchings.instDecidableRelRingGraph r (LineGraphPerfectMatchings.RVert.hub i) (LineGraphPerfectMatchings.RVert.blk j v) = { decide := decide (i = j ∧ (↑v : ℕ) = 0) || decide ((↑i : ℕ) = ((↑j : ℕ) + 1) % LineGraphPerfectMatchings.ringH r ∧ (↑v : ℕ) = LineGraphPerfectMatchings.ringQ r), reflects_decide := ⋯ }"
+        },
+        {
+          "name": "LineGraphPerfectMatchings.instDecidableRelRingGraph.eq_4",
+          "statement": "∀ (r : ℕ) (j : Fin (LineGraphPerfectMatchings.ringH r)) (v : Fin (LineGraphPerfectMatchings.ringB r)) (i : Fin (LineGraphPerfectMatchings.ringH r)), LineGraphPerfectMatchings.instDecidableRelRingGraph r (LineGraphPerfectMatchings.RVert.blk j v) (LineGraphPerfectMatchings.RVert.hub i) = { decide := decide (i = j ∧ (↑v : ℕ) = 0) || decide ((↑i : ℕ) = ((↑j : ℕ) + 1) % LineGraphPerfectMatchings.ringH r ∧ (↑v : ℕ) = LineGraphPerfectMatchings.ringQ r), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "LineGraphPerfectMatchings.instDecidableRelRingGraph",
+      "type": "(r : ℕ) → DecidableRel (LineGraphPerfectMatchings.ringGraph r).Adj",
+      "value": "fun (r : ℕ) (x y : LineGraphPerfectMatchings.RVert r) =>\n  match x, y with\n  | LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.hub j =>\n    {\n      decide :=\n        decide (i ≠ j) &&\n          decide\n            (r % 4 ≠ 3 ∨\n              (↑j + LineGraphPerfectMatchings.ringH r - ↑i) % LineGraphPerfectMatchings.ringH r ≠ 1 ∧\n                (↑i + LineGraphPerfectMatchings.ringH r - ↑j) % LineGraphPerfectMatchings.ringH r ≠ 1),\n      reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.RVert.blk i u, LineGraphPerfectMatchings.RVert.blk j v =>\n    { decide := decide (i = j) && decide ((LineGraphPerfectMatchings.ringBlockGraph r).Adj u v), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.blk j v =>\n    {\n      decide :=\n        decide (i = j ∧ ↑v = 0) ||\n          decide (↑i = (↑j + 1) % LineGraphPerfectMatchings.ringH r ∧ ↑v = LineGraphPerfectMatchings.ringQ r),\n      reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.RVert.blk j v, LineGraphPerfectMatchings.RVert.hub i =>\n    {\n      decide :=\n        decide (i = j ∧ ↑v = 0) ||\n          decide (↑i = (↑j + 1) % LineGraphPerfectMatchings.ringH r ∧ ↑v = LineGraphPerfectMatchings.ringQ r),\n      reflects_decide := ⋯ }",
+      "value_typed": "fun (r : ℕ) (x y : LineGraphPerfectMatchings.RVert r) =>\n  match x, y with\n  | LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.hub j =>\n    {\n      decide :=\n        decide (i ≠ j) &&\n          decide\n            (r % 4 ≠ 3 ∨\n              ((↑j : ℕ) + LineGraphPerfectMatchings.ringH r - (↑i : ℕ)) % LineGraphPerfectMatchings.ringH r ≠ 1 ∧\n                ((↑i : ℕ) + LineGraphPerfectMatchings.ringH r - (↑j : ℕ)) % LineGraphPerfectMatchings.ringH r ≠ 1),\n      reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.RVert.blk i u, LineGraphPerfectMatchings.RVert.blk j v =>\n    { decide := decide (i = j) && decide ((LineGraphPerfectMatchings.ringBlockGraph r).Adj u v), reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.blk j v =>\n    {\n      decide :=\n        decide (i = j ∧ (↑v : ℕ) = 0) ||\n          decide\n            ((↑i : ℕ) = ((↑j : ℕ) + 1) % LineGraphPerfectMatchings.ringH r ∧\n              (↑v : ℕ) = LineGraphPerfectMatchings.ringQ r),\n      reflects_decide := ⋯ }\n  | LineGraphPerfectMatchings.RVert.blk j v, LineGraphPerfectMatchings.RVert.hub i =>\n    {\n      decide :=\n        decide (i = j ∧ (↑v : ℕ) = 0) ||\n          decide\n            ((↑i : ℕ) = ((↑j : ℕ) + 1) % LineGraphPerfectMatchings.ringH r ∧\n              (↑v : ℕ) = LineGraphPerfectMatchings.ringQ r),\n      reflects_decide := ⋯ }"
+    },
+    {
+      "kind": "instance",
+      "name": "LineGraphPerfectMatchings.instFintypeFVert",
+      "type": "(kL kR : ℕ) → Fintype (LineGraphPerfectMatchings.FVert kL kR)",
+      "value": "fun (kL kR : ℕ) => Fintype.ofEquiv (Fin kL ⊕ Fin 6 ⊕ Fin kR) (LineGraphPerfectMatchings.FVert.equivSum kL kR).symm"
+    },
+    {
+      "kind": "instance",
+      "name": "LineGraphPerfectMatchings.instFintypeRVert",
+      "type": "(r : ℕ) → Fintype (LineGraphPerfectMatchings.RVert r)",
+      "value": "fun (r : ℕ) =>\n  Fintype.ofEquiv\n    (Fin (LineGraphPerfectMatchings.ringH r) ⊕\n      Fin (LineGraphPerfectMatchings.ringH r) × Fin (LineGraphPerfectMatchings.ringB r))\n    (LineGraphPerfectMatchings.RVert.equivSum r).symm"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.leftBlockEdges",
+      "type": "(kL kR : ℕ) → Set ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → Set (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) =>\n  {e : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet |\n    ∀ v ∈ ↑e, ∃ (i : Fin kL), v = LineGraphPerfectMatchings.FVert.left i}",
+      "value_typed": "fun (kL kR : ℕ) =>\n  {e : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type) |\n    ∀ v ∈ (↑e : Sym2 (LineGraphPerfectMatchings.FVert kL kR)),\n      ∃ (i : Fin kL), v = LineGraphPerfectMatchings.FVert.left i}"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.leftPortEdge0.eq_1",
+          "statement": "∀ (kL kR : ℕ) (hkL : 4 ≤ kL), LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL = ⟨s(LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.left ⟨0, ⋯⟩), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.leftPortEdge0",
+      "type": "(kL kR : ℕ) → 4 ≤ kL → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → 4 ≤ kL → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) =>\n  ⟨s(LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.left ⟨0, ⋯⟩), ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.leftPortEdge1.eq_1",
+          "statement": "∀ (kL kR : ℕ) (hkL : 4 ≤ kL), LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL = ⟨s(LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.left ⟨1, ⋯⟩), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.leftPortEdge1",
+      "type": "(kL kR : ℕ) → 4 ≤ kL → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → 4 ≤ kL → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) =>\n  ⟨s(LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.left ⟨1, ⋯⟩), ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.leftPortEdge2.eq_1",
+          "statement": "∀ (kL kR : ℕ) (hkL : 4 ≤ kL), LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL = ⟨s(LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.left ⟨2, ⋯⟩), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.leftPortEdge2",
+      "type": "(kL kR : ℕ) → 4 ≤ kL → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → 4 ≤ kL → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) =>\n  ⟨s(LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.left ⟨2, ⋯⟩), ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.leftPortEdge3.eq_1",
+          "statement": "∀ (kL kR : ℕ) (hkL : 4 ≤ kL), LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL = ⟨s(LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.left ⟨3, ⋯⟩), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.leftPortEdge3",
+      "type": "(kL kR : ℕ) → 4 ≤ kL → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → 4 ≤ kL → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) (hkL : 4 ≤ kL) =>\n  ⟨s(LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.left ⟨3, ⋯⟩), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.leftSideEdges",
+      "type": "(kL kR : ℕ) → Set ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → Set (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) =>\n  {e : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet |\n    ∃ (i : Fin kL), LineGraphPerfectMatchings.FVert.left i ∈ ↑e}",
+      "value_typed": "fun (kL kR : ℕ) =>\n  {e : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type) |\n    ∃ (i : Fin kL), LineGraphPerfectMatchings.FVert.left i ∈ (↑e : Sym2 (LineGraphPerfectMatchings.FVert kL kR))}"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.midEdge46",
+      "type": "(kL kR : ℕ) → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) => ⟨s(LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid0), trivial⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.midEdge47",
+      "type": "(kL kR : ℕ) → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) => ⟨s(LineGraphPerfectMatchings.FVert.portL0, LineGraphPerfectMatchings.FVert.mid1), trivial⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.midEdge56",
+      "type": "(kL kR : ℕ) → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) => ⟨s(LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid0), trivial⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.midEdge57",
+      "type": "(kL kR : ℕ) → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) => ⟨s(LineGraphPerfectMatchings.FVert.portL1, LineGraphPerfectMatchings.FVert.mid1), trivial⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.midEdge68",
+      "type": "(kL kR : ℕ) → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) => ⟨s(LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR0), trivial⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.midEdge69",
+      "type": "(kL kR : ℕ) → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) => ⟨s(LineGraphPerfectMatchings.FVert.mid0, LineGraphPerfectMatchings.FVert.portR1), trivial⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.midEdge78",
+      "type": "(kL kR : ℕ) → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) => ⟨s(LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR0), trivial⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.midEdge79",
+      "type": "(kL kR : ℕ) → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) => ⟨s(LineGraphPerfectMatchings.FVert.mid1, LineGraphPerfectMatchings.FVert.portR1), trivial⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.middleEdgesSet",
+      "type": "(kL kR : ℕ) → Set ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → Set (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) =>\n  {LineGraphPerfectMatchings.midEdge46 kL kR, LineGraphPerfectMatchings.midEdge47 kL kR,\n    LineGraphPerfectMatchings.midEdge56 kL kR, LineGraphPerfectMatchings.midEdge57 kL kR,\n    LineGraphPerfectMatchings.midEdge68 kL kR, LineGraphPerfectMatchings.midEdge69 kL kR,\n    LineGraphPerfectMatchings.midEdge78 kL kR, LineGraphPerfectMatchings.midEdge79 kL kR}"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.prevHub.eq_1",
+          "statement": "∀ (r : ℕ) (i : Fin (LineGraphPerfectMatchings.ringH r)), LineGraphPerfectMatchings.prevHub r i = ⟨((↑i : ℕ) + LineGraphPerfectMatchings.ringH r - 1) % LineGraphPerfectMatchings.ringH r, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.prevHub",
+      "type": "(r : ℕ) → Fin (LineGraphPerfectMatchings.ringH r) → Fin (LineGraphPerfectMatchings.ringH r)",
+      "value": "fun (r : ℕ) (i : Fin (LineGraphPerfectMatchings.ringH r)) =>\n  ⟨(↑i + LineGraphPerfectMatchings.ringH r - 1) % LineGraphPerfectMatchings.ringH r, ⋯⟩",
+      "value_typed": "fun (r : ℕ) (i : Fin (LineGraphPerfectMatchings.ringH r)) =>\n  ⟨((↑i : ℕ) + LineGraphPerfectMatchings.ringH r - 1) % LineGraphPerfectMatchings.ringH r, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.rightBlockEdges",
+      "type": "(kL kR : ℕ) → Set ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → Set (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) =>\n  {e : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet |\n    ∀ v ∈ ↑e, ∃ (i : Fin kR), v = LineGraphPerfectMatchings.FVert.right i}",
+      "value_typed": "fun (kL kR : ℕ) =>\n  {e : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type) |\n    ∀ v ∈ (↑e : Sym2 (LineGraphPerfectMatchings.FVert kL kR)),\n      ∃ (i : Fin kR), v = LineGraphPerfectMatchings.FVert.right i}"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.rightPortEdge0",
+      "type": "(kL kR : ℕ) → 4 ≤ kR → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → 4 ≤ kR → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) (hkR : 4 ≤ kR) =>\n  ⟨s(LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.right ⟨0, ⋯⟩), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.rightPortEdge1",
+      "type": "(kL kR : ℕ) → 4 ≤ kR → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → 4 ≤ kR → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) (hkR : 4 ≤ kR) =>\n  ⟨s(LineGraphPerfectMatchings.FVert.portR0, LineGraphPerfectMatchings.FVert.right ⟨1, ⋯⟩), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.rightPortEdge2",
+      "type": "(kL kR : ℕ) → 4 ≤ kR → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → 4 ≤ kR → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) (hkR : 4 ≤ kR) =>\n  ⟨s(LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.right ⟨2, ⋯⟩), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.rightPortEdge3",
+      "type": "(kL kR : ℕ) → 4 ≤ kR → ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → 4 ≤ kR → (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) (hkR : 4 ≤ kR) =>\n  ⟨s(LineGraphPerfectMatchings.FVert.portR1, LineGraphPerfectMatchings.FVert.right ⟨3, ⋯⟩), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.rightSideEdges",
+      "type": "(kL kR : ℕ) → Set ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet",
+      "type_typed": "(kL kR : ℕ) → Set (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)",
+      "value": "fun (kL kR : ℕ) =>\n  {e : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet |\n    ∃ (i : Fin kR), LineGraphPerfectMatchings.FVert.right i ∈ ↑e}",
+      "value_typed": "fun (kL kR : ℕ) =>\n  {e : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type) |\n    ∃ (i : Fin kR), LineGraphPerfectMatchings.FVert.right i ∈ (↑e : Sym2 (LineGraphPerfectMatchings.FVert kL kR))}"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringAdj",
+      "type": "(r : ℕ) → LineGraphPerfectMatchings.RVert r → LineGraphPerfectMatchings.RVert r → Prop",
+      "value": "fun (r : ℕ) (x x_1 : LineGraphPerfectMatchings.RVert r) =>\n  match x, x_1 with\n  | LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.hub j =>\n    (LineGraphPerfectMatchings.hubGraph r).Adj i j\n  | LineGraphPerfectMatchings.RVert.blk i u, LineGraphPerfectMatchings.RVert.blk j v =>\n    i = j ∧ (LineGraphPerfectMatchings.ringBlockGraph r).Adj u v\n  | LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.blk j v =>\n    i = j ∧ ↑v = 0 ∨ ↑i = (↑j + 1) % LineGraphPerfectMatchings.ringH r ∧ ↑v = LineGraphPerfectMatchings.ringQ r\n  | LineGraphPerfectMatchings.RVert.blk j v, LineGraphPerfectMatchings.RVert.hub i =>\n    i = j ∧ ↑v = 0 ∨ ↑i = (↑j + 1) % LineGraphPerfectMatchings.ringH r ∧ ↑v = LineGraphPerfectMatchings.ringQ r",
+      "value_typed": "fun (r : ℕ) (x x_1 : LineGraphPerfectMatchings.RVert r) =>\n  match x, x_1 with\n  | LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.hub j =>\n    (LineGraphPerfectMatchings.hubGraph r).Adj i j\n  | LineGraphPerfectMatchings.RVert.blk i u, LineGraphPerfectMatchings.RVert.blk j v =>\n    i = j ∧ (LineGraphPerfectMatchings.ringBlockGraph r).Adj u v\n  | LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.blk j v =>\n    i = j ∧ (↑v : ℕ) = 0 ∨\n      (↑i : ℕ) = ((↑j : ℕ) + 1) % LineGraphPerfectMatchings.ringH r ∧ (↑v : ℕ) = LineGraphPerfectMatchings.ringQ r\n  | LineGraphPerfectMatchings.RVert.blk j v, LineGraphPerfectMatchings.RVert.hub i =>\n    i = j ∧ (↑v : ℕ) = 0 ∨\n      (↑i : ℕ) = ((↑j : ℕ) + 1) % LineGraphPerfectMatchings.ringH r ∧ (↑v : ℕ) = LineGraphPerfectMatchings.ringQ r"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringB",
+      "type": "ℕ → ℕ",
+      "value": "fun (r : ℕ) => if r % 4 = 3 then r + 3 else r + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringBlockAdj",
+      "type": "(r : ℕ) → Fin (LineGraphPerfectMatchings.ringB r) → Fin (LineGraphPerfectMatchings.ringB r) → Prop",
+      "value": "fun (r : ℕ) (u v : Fin (LineGraphPerfectMatchings.ringB r)) =>\n  u ≠ v ∧\n    ¬(↑u = 0 ∧ ↑v = LineGraphPerfectMatchings.ringQ r ∨ ↑u = LineGraphPerfectMatchings.ringQ r ∧ ↑v = 0) ∧\n      (r % 4 ≠ 3 ∨\n        (↑v + LineGraphPerfectMatchings.ringB r - ↑u) % LineGraphPerfectMatchings.ringB r ≠ 1 ∧\n          (↑u + LineGraphPerfectMatchings.ringB r - ↑v) % LineGraphPerfectMatchings.ringB r ≠ 1)",
+      "value_typed": "fun (r : ℕ) (u v : Fin (LineGraphPerfectMatchings.ringB r)) =>\n  u ≠ v ∧\n    ¬((↑u : ℕ) = 0 ∧ (↑v : ℕ) = LineGraphPerfectMatchings.ringQ r ∨\n          (↑u : ℕ) = LineGraphPerfectMatchings.ringQ r ∧ (↑v : ℕ) = 0) ∧\n      (r % 4 ≠ 3 ∨\n        ((↑v : ℕ) + LineGraphPerfectMatchings.ringB r - (↑u : ℕ)) % LineGraphPerfectMatchings.ringB r ≠ 1 ∧\n          ((↑u : ℕ) + LineGraphPerfectMatchings.ringB r - (↑v : ℕ)) % LineGraphPerfectMatchings.ringB r ≠ 1)"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringBlockEdges",
+      "type": "(r : ℕ) → Fin (LineGraphPerfectMatchings.ringH r) → Set ↑(LineGraphPerfectMatchings.ringGraph r).edgeSet",
+      "type_typed": "(r : ℕ) → Fin (LineGraphPerfectMatchings.ringH r) → Set (↑(LineGraphPerfectMatchings.ringGraph r).edgeSet : Type)",
+      "value": "fun (r : ℕ) (i : Fin (LineGraphPerfectMatchings.ringH r)) =>\n  {e : ↑(LineGraphPerfectMatchings.ringGraph r).edgeSet |\n    ∀ v ∈ ↑e, ∃ (u : Fin (LineGraphPerfectMatchings.ringB r)), v = LineGraphPerfectMatchings.RVert.blk i u}",
+      "value_typed": "fun (r : ℕ) (i : Fin (LineGraphPerfectMatchings.ringH r)) =>\n  {e : (↑(LineGraphPerfectMatchings.ringGraph r).edgeSet : Type) |\n    ∀ v ∈ (↑e : Sym2 (LineGraphPerfectMatchings.RVert r)),\n      ∃ (u : Fin (LineGraphPerfectMatchings.ringB r)), v = LineGraphPerfectMatchings.RVert.blk i u}"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.ringBlockGraph.eq_1",
+          "statement": "∀ (r : ℕ), LineGraphPerfectMatchings.ringBlockGraph r = { Adj := LineGraphPerfectMatchings.ringBlockAdj r, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringBlockGraph",
+      "type": "(r : ℕ) → SimpleGraph (Fin (LineGraphPerfectMatchings.ringB r))",
+      "value": "fun (r : ℕ) => { Adj := LineGraphPerfectMatchings.ringBlockAdj r, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.ringCutEdgeIn.eq_1",
+          "statement": "∀ (r : ℕ) (hr : 5 ≤ r) (i : Fin (LineGraphPerfectMatchings.ringH r)), LineGraphPerfectMatchings.ringCutEdgeIn r hr i = ⟨s(LineGraphPerfectMatchings.RVert.blk (LineGraphPerfectMatchings.prevHub r i) ⟨LineGraphPerfectMatchings.ringQ r, ⋯⟩, LineGraphPerfectMatchings.RVert.hub i), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringCutEdgeIn",
+      "type": "(r : ℕ) → 5 ≤ r → Fin (LineGraphPerfectMatchings.ringH r) → ↑(LineGraphPerfectMatchings.ringGraph r).edgeSet",
+      "type_typed": "(r : ℕ) → 5 ≤ r → Fin (LineGraphPerfectMatchings.ringH r) → (↑(LineGraphPerfectMatchings.ringGraph r).edgeSet : Type)",
+      "value": "fun (r : ℕ) (hr : 5 ≤ r) (i : Fin (LineGraphPerfectMatchings.ringH r)) =>\n  ⟨s(LineGraphPerfectMatchings.RVert.blk (LineGraphPerfectMatchings.prevHub r i) ⟨LineGraphPerfectMatchings.ringQ r, ⋯⟩,\n      LineGraphPerfectMatchings.RVert.hub i),\n    ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.ringCutEdgeOut.eq_1",
+          "statement": "∀ (r : ℕ) (_hr : 5 ≤ r) (i : Fin (LineGraphPerfectMatchings.ringH r)), LineGraphPerfectMatchings.ringCutEdgeOut r _hr i = ⟨s(LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.blk i ⟨0, ⋯⟩), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringCutEdgeOut",
+      "type": "(r : ℕ) → 5 ≤ r → Fin (LineGraphPerfectMatchings.ringH r) → ↑(LineGraphPerfectMatchings.ringGraph r).edgeSet",
+      "type_typed": "(r : ℕ) → 5 ≤ r → Fin (LineGraphPerfectMatchings.ringH r) → (↑(LineGraphPerfectMatchings.ringGraph r).edgeSet : Type)",
+      "value": "fun (r : ℕ) (_hr : 5 ≤ r) (i : Fin (LineGraphPerfectMatchings.ringH r)) =>\n  ⟨s(LineGraphPerfectMatchings.RVert.hub i, LineGraphPerfectMatchings.RVert.blk i ⟨0, ⋯⟩), ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "LineGraphPerfectMatchings.ringGraph.eq_1",
+          "statement": "∀ (r : ℕ), LineGraphPerfectMatchings.ringGraph r = { Adj := LineGraphPerfectMatchings.ringAdj r, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringGraph",
+      "type": "(r : ℕ) → SimpleGraph (LineGraphPerfectMatchings.RVert r)",
+      "value": "fun (r : ℕ) => { Adj := LineGraphPerfectMatchings.ringAdj r, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringH",
+      "type": "ℕ → ℕ",
+      "value": "fun (r : ℕ) => if r % 4 = 3 then r + 1 else r - 1"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringHubEdges",
+      "type": "(r : ℕ) → Set ↑(LineGraphPerfectMatchings.ringGraph r).edgeSet",
+      "type_typed": "(r : ℕ) → Set (↑(LineGraphPerfectMatchings.ringGraph r).edgeSet : Type)",
+      "value": "fun (r : ℕ) =>\n  {e : ↑(LineGraphPerfectMatchings.ringGraph r).edgeSet |\n    ∀ v ∈ ↑e, ∃ (i : Fin (LineGraphPerfectMatchings.ringH r)), v = LineGraphPerfectMatchings.RVert.hub i}",
+      "value_typed": "fun (r : ℕ) =>\n  {e : (↑(LineGraphPerfectMatchings.ringGraph r).edgeSet : Type) |\n    ∀ v ∈ (↑e : Sym2 (LineGraphPerfectMatchings.RVert r)),\n      ∃ (i : Fin (LineGraphPerfectMatchings.ringH r)), v = LineGraphPerfectMatchings.RVert.hub i}"
+    },
+    {
+      "kind": "def",
+      "name": "LineGraphPerfectMatchings.ringQ",
+      "type": "ℕ → ℕ",
+      "value": "fun (r : ℕ) => if r % 4 = 3 then 2 else 1"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "LineGraphPerfectMatchings.blockAdj",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.blockAdj",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.cor_problems",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.hubAdj",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.hubAdj",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq",
+      "details": [
+        "decEq"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableEqRVert.decEq",
+      "details": [
+        "decEq"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelBlockGraph",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelBlockGraph",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelHubGraph",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelHubGraph",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelRingBlockGraph",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelRingBlockGraph",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelRingGraph",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.instDecidableRelRingGraph",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.prevHub",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.prevHub",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.prop_f14count",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.ringAdj",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.ringB",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.ringBlockAdj",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.ringBlockAdj",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.ringH",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.ringH",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.ringQ",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LineGraphPerfectMatchings.thm_ring",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "LineGraphPerfectMatchings.cor_problems",
+      "statement": "(∀ (n : ℕ), 14 ≤ n → ∃ (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj), Fintype.card V = n ∧ G.IsRegularOfDegree 4 ∧ G.IsHamiltonian ∧ LineGraphPerfectMatchings.IsEulerianGraph G ∧ G.IsEdgeConnected 4 ∧ Even G.edgeFinset.card ∧ ¬LineGraphPerfectMatchings.HasPMHProperty G.lineGraph) ∧ (∀ (r : ℕ), 5 ≤ r → r % 4 ≠ 0 → ∃ (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj), G.IsRegularOfDegree r ∧ G.IsHamiltonian ∧ Even G.edgeFinset.card ∧ (Even r → LineGraphPerfectMatchings.IsEulerianGraph G) ∧ ¬LineGraphPerfectMatchings.HasPMHProperty G.lineGraph) ∧ (∀ (kL kR : ℕ), 4 ≤ kL → 4 ≤ kR → (LineGraphPerfectMatchings.familyGraph kL kR).IsHamiltonian ∧ LineGraphPerfectMatchings.IsEulerianGraph (LineGraphPerfectMatchings.familyGraph kL kR) ∧ Even (LineGraphPerfectMatchings.familyGraph kL kR).edgeFinset.card ∧ ¬LineGraphPerfectMatchings.HasPMHProperty (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph) ∧ ∀ (r : ℕ), 5 ≤ r → Even r → r % 4 ≠ 0 → (LineGraphPerfectMatchings.ringGraph r).IsHamiltonian ∧ LineGraphPerfectMatchings.IsEulerianGraph (LineGraphPerfectMatchings.ringGraph r) ∧ Even (LineGraphPerfectMatchings.ringGraph r).edgeFinset.card ∧ ¬LineGraphPerfectMatchings.HasPMHProperty (LineGraphPerfectMatchings.ringGraph r).lineGraph",
+      "statement_sha256": "aec06c226b5ad53c6c863668f2b2999be1eb452d3d4055496ee83e583ee441e3"
+    },
+    {
+      "name": "LineGraphPerfectMatchings.lem_cut",
+      "statement": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e f : ↑G.edgeSet),\n  e ≠ f →\n    ∀ (X Y : Set V),\n      Disjoint X Y →\n        X ∪ Y = Set.univ →\n          X.Nonempty →\n            Y.Nonempty →\n              (∀ (u v : V), (G.deleteEdges {↑e, ↑f}).Reachable u v ↔ u ∈ X ∧ v ∈ X ∨ u ∈ Y ∧ v ∈ Y) →\n                (∃ u ∈ X, ∃ v ∈ X, G.Adj u v) →\n                  (∃ u ∈ Y, ∃ v ∈ Y, G.Adj u v) →\n                    ∀ (v : ↑G.edgeSet) (p : G.lineGraph.Walk v v) (hp : p.IsHamiltonianCycle),\n                      have q := p.rotate e ⋯;\n                      ∃ (q' : G.lineGraph.Walk e e), (q' = q ∨ q' = q.reverse) ∧ ∃ (sX : List ↑G.edgeSet) (sY : List ↑G.edgeSet), q'.support.dropLast = [e] ++ sX ++ [f] ++ sY ∧ (∀ (x : ↑G.edgeSet), x ∈ sX ↔ ∀ u ∈ ↑x, u ∈ X) ∧ ∀ (y : ↑G.edgeSet), y ∈ sY ↔ ∀ u ∈ ↑y, u ∈ Y",
+      "statement_sha256": "1923acdc0b6584979a00d14737a528b162b074ce1232c222dff0c981ce0a8adf",
+      "statement_typed": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e f : (↑G.edgeSet : Type u_1)),\n  e ≠ f →\n    ∀ (X Y : Set V),\n      Disjoint X Y →\n        X ∪ Y = Set.univ →\n          X.Nonempty →\n            Y.Nonempty →\n              (∀ (u v : V), (G.deleteEdges {(↑e : Sym2 V), (↑f : Sym2 V)}).Reachable u v ↔ u ∈ X ∧ v ∈ X ∨ u ∈ Y ∧ v ∈ Y) →\n                (∃ u ∈ X, ∃ v ∈ X, G.Adj u v) →\n                  (∃ u ∈ Y, ∃ v ∈ Y, G.Adj u v) →\n                    ∀ (v : (↑G.edgeSet : Type u_1)) (p : G.lineGraph.Walk v v) (hp : p.IsHamiltonianCycle),\n                      have q := p.rotate e ⋯;\n                      ∃ (q' : G.lineGraph.Walk e e), (q' = q ∨ q' = q.reverse) ∧ ∃ (sX : List (↑G.edgeSet : Type u_1)) (sY : List (↑G.edgeSet : Type u_1)), q'.support.dropLast = [e] ++ sX ++ [f] ++ sY ∧ (∀ (x : (↑G.edgeSet : Type u_1)), x ∈ sX ↔ ∀ u ∈ (↑x : Sym2 V), u ∈ X) ∧ ∀ (y : (↑G.edgeSet : Type u_1)), y ∈ sY ↔ ∀ u ∈ (↑y : Sym2 V), u ∈ Y"
+    },
+    {
+      "name": "LineGraphPerfectMatchings.lem_middle",
+      "statement": "∀ (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph), LineGraphPerfectMatchings.IsCrossedForm kL kR hkL hkR M ∨ LineGraphPerfectMatchings.IsMirrorForm kL kR hkL hkR M → ¬LineGraphPerfectMatchings.HamCycleContains M",
+      "statement_sha256": "bcf041708f16ae0dc4a3c3571831b64d78a3c61e9cb22edc864093a9c8b928af"
+    },
+    {
+      "name": "LineGraphPerfectMatchings.lem_p3",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.Connected → Even G.edgeFinset.card → ∃ (M : G.lineGraph.Subgraph), LineGraphPerfectMatchings.IsP3Decomposition G M",
+      "statement_sha256": "7a7426620b74682ca408fa1a6db2a1b984666ee71abbd4110077ad4b1e7dda2d"
+    },
+    {
+      "name": "LineGraphPerfectMatchings.lem_paths",
+      "statement": "∀ (k : ℕ), 4 ≤ k → ∃ (x₁ : Fin k) (x₂ : Fin k) (y₁ : Fin k) (y₂ : Fin k) (p₁ : (LineGraphPerfectMatchings.blockGraph k).Walk x₁ y₁) (p₂ : (LineGraphPerfectMatchings.blockGraph k).Walk x₂ y₂), p₁.IsHamiltonian ∧ p₂.IsHamiltonian ∧ {↑x₁, ↑x₂} = {0, 1} ∧ {↑y₁, ↑y₂} = {2, 3} ∧ Disjoint p₁.edgeSet p₂.edgeSet ∧ p₁.edgeSet ∪ p₂.edgeSet = (LineGraphPerfectMatchings.blockGraph k).edgeSet",
+      "statement_sha256": "0412b92418e6233fe15959326790909d13e037a868fd36b83dcdcc179331a447",
+      "statement_typed": "∀ (k : ℕ), 4 ≤ k → ∃ (x₁ : Fin k) (x₂ : Fin k) (y₁ : Fin k) (y₂ : Fin k) (p₁ : (LineGraphPerfectMatchings.blockGraph k).Walk x₁ y₁) (p₂ : (LineGraphPerfectMatchings.blockGraph k).Walk x₂ y₂), p₁.IsHamiltonian ∧ p₂.IsHamiltonian ∧ {(↑x₁ : ℕ), (↑x₂ : ℕ)} = {0, 1} ∧ {(↑y₁ : ℕ), (↑y₂ : ℕ)} = {2, 3} ∧ Disjoint p₁.edgeSet p₂.edgeSet ∧ p₁.edgeSet ∪ p₂.edgeSet = (LineGraphPerfectMatchings.blockGraph k).edgeSet"
+    },
+    {
+      "name": "LineGraphPerfectMatchings.lem_run",
+      "statement": "∀ (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph), LineGraphPerfectMatchings.IsPortBlockForm kL kR hkL hkR M → ∀ (v : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (p : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Walk v v), p.IsHamiltonianCycle → M.edgeSet ⊆ p.edgeSet → (∃ (u : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (hu : u ∈ p.support) (e₁ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (e₂ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (e₃ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (e₄ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (b : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (a : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (mid : List ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (rest : List ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet), (p.rotate u hu).support.dropLast = [e₁, e₂] ++ mid ++ [e₃, e₄] ++ (a :: rest ++ [b]) ∧ (∀ (e : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet), e ∈ [e₁, e₂] ++ mid ++ [e₃, e₄] ↔ e ∈ LineGraphPerfectMatchings.leftSideEdges kL kR) ∧ {s(e₁, e₂), s(e₃, e₄)} = {s(LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL, LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL), s(LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL, LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL)} ∧ b ∈ LineGraphPerfectMatchings.middleEdgesSet kL kR ∧ a ∈ LineGraphPerfectMatchings.middleEdgesSet kL kR ∧ (LineGraphPerfectMatchings.FVert.portL0 ∈ ↑b ∧ LineGraphPerfectMatchings.FVert.portL1 ∈ ↑a ∨ LineGraphPerfectMatchings.FVert.portL1 ∈ ↑b ∧ LineGraphPerfectMatchings.FVert.portL0 ∈ ↑a)) ∧ ∃ (u : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (hu : u ∈ p.support) (e₁ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (e₂ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (e₃ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (e₄ : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (b : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (a : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (mid : List ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet) (rest : List ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet), (p.rotate u hu).support.dropLast = [e₁, e₂] ++ mid ++ [e₃, e₄] ++ (a :: rest ++ [b]) ∧ (∀ (e : ↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet), e ∈ [e₁, e₂] ++ mid ++ [e₃, e₄] ↔ e ∈ LineGraphPerfectMatchings.rightSideEdges kL kR) ∧ {s(e₁, e₂), s(e₃, e₄)} = {s(LineGraphPerfectMatchings.rightPortEdge0 kL kR hkR, LineGraphPerfectMatchings.rightPortEdge1 kL kR hkR), s(LineGraphPerfectMatchings.rightPortEdge2 kL kR hkR, LineGraphPerfectMatchings.rightPortEdge3 kL kR hkR)} ∧ b ∈ LineGraphPerfectMatchings.middleEdgesSet kL kR ∧ a ∈ LineGraphPerfectMatchings.middleEdgesSet kL kR ∧ (LineGraphPerfectMatchings.FVert.portR0 ∈ ↑b ∧ LineGraphPerfectMatchings.FVert.portR1 ∈ ↑a ∨ LineGraphPerfectMatchings.FVert.portR1 ∈ ↑b ∧ LineGraphPerfectMatchings.FVert.portR0 ∈ ↑a)",
+      "statement_sha256": "3a587291f72eb5abe6dd6798aee3684e313d26d41295ec3c68db9d19552de8e4",
+      "statement_typed": "∀ (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR) (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph), LineGraphPerfectMatchings.IsPortBlockForm kL kR hkL hkR M → ∀ (v : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (p : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Walk v v), p.IsHamiltonianCycle → M.edgeSet ⊆ p.edgeSet → (∃ (u : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (hu : u ∈ p.support) (e₁ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (e₂ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (e₃ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (e₄ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (b : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (a : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (mid : List (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (rest : List (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)), (p.rotate u hu).support.dropLast = [e₁, e₂] ++ mid ++ [e₃, e₄] ++ (a :: rest ++ [b]) ∧ (∀ (e : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)), e ∈ [e₁, e₂] ++ mid ++ [e₃, e₄] ↔ e ∈ LineGraphPerfectMatchings.leftSideEdges kL kR) ∧ {s(e₁, e₂), s(e₃, e₄)} = {s(LineGraphPerfectMatchings.leftPortEdge0 kL kR hkL, LineGraphPerfectMatchings.leftPortEdge1 kL kR hkL), s(LineGraphPerfectMatchings.leftPortEdge2 kL kR hkL, LineGraphPerfectMatchings.leftPortEdge3 kL kR hkL)} ∧ b ∈ LineGraphPerfectMatchings.middleEdgesSet kL kR ∧ a ∈ LineGraphPerfectMatchings.middleEdgesSet kL kR ∧ (LineGraphPerfectMatchings.FVert.portL0 ∈ (↑b : Sym2 (LineGraphPerfectMatchings.FVert kL kR)) ∧ LineGraphPerfectMatchings.FVert.portL1 ∈ (↑a : Sym2 (LineGraphPerfectMatchings.FVert kL kR)) ∨ LineGraphPerfectMatchings.FVert.portL1 ∈ (↑b : Sym2 (LineGraphPerfectMatchings.FVert kL kR)) ∧ LineGraphPerfectMatchings.FVert.portL0 ∈ (↑a : Sym2 (LineGraphPerfectMatchings.FVert kL kR)))) ∧ ∃ (u : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (hu : u ∈ p.support) (e₁ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (e₂ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (e₃ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (e₄ : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (b : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (a : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (mid : List (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)) (rest : List (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)), (p.rotate u hu).support.dropLast = [e₁, e₂] ++ mid ++ [e₃, e₄] ++ (a :: rest ++ [b]) ∧ (∀ (e : (↑(LineGraphPerfectMatchings.familyGraph kL kR).edgeSet : Type)), e ∈ [e₁, e₂] ++ mid ++ [e₃, e₄] ↔ e ∈ LineGraphPerfectMatchings.rightSideEdges kL kR) ∧ {s(e₁, e₂), s(e₃, e₄)} = {s(LineGraphPerfectMatchings.rightPortEdge0 kL kR hkR, LineGraphPerfectMatchings.rightPortEdge1 kL kR hkR), s(LineGraphPerfectMatchings.rightPortEdge2 kL kR hkR, LineGraphPerfectMatchings.rightPortEdge3 kL kR hkR)} ∧ b ∈ LineGraphPerfectMatchings.middleEdgesSet kL kR ∧ a ∈ LineGraphPerfectMatchings.middleEdgesSet kL kR ∧ (LineGraphPerfectMatchings.FVert.portR0 ∈ (↑b : Sym2 (LineGraphPerfectMatchings.FVert kL kR)) ∧ LineGraphPerfectMatchings.FVert.portR1 ∈ (↑a : Sym2 (LineGraphPerfectMatchings.FVert kL kR)) ∨ LineGraphPerfectMatchings.FVert.portR1 ∈ (↑b : Sym2 (LineGraphPerfectMatchings.FVert kL kR)) ∧ LineGraphPerfectMatchings.FVert.portR0 ∈ (↑a : Sym2 (LineGraphPerfectMatchings.FVert kL kR)))"
+    },
+    {
+      "name": "LineGraphPerfectMatchings.prop_f14count",
+      "statement": "Nat.card { M : (LineGraphPerfectMatchings.familyGraph 4 4).lineGraph.Subgraph // M.IsPerfectMatching } = 353280 ∧ Nat.card { M : (LineGraphPerfectMatchings.familyGraph 4 4).lineGraph.Subgraph // M.IsPerfectMatching ∧ ¬LineGraphPerfectMatchings.HamCycleContains M } = 128 ∧ Nat.card { M : (LineGraphPerfectMatchings.familyGraph 4 4).lineGraph.Subgraph // LineGraphPerfectMatchings.IsCrossedForm 4 4 ⋯ ⋯ M } = 64 ∧ Nat.card { M : (LineGraphPerfectMatchings.familyGraph 4 4).lineGraph.Subgraph // LineGraphPerfectMatchings.IsMirrorForm 4 4 ⋯ ⋯ M } = 64 ∧ ∀ (M : (LineGraphPerfectMatchings.familyGraph 4 4).lineGraph.Subgraph), M.IsPerfectMatching → (¬LineGraphPerfectMatchings.HamCycleContains M ↔ LineGraphPerfectMatchings.IsCrossedForm 4 4 ⋯ ⋯ M ∨ LineGraphPerfectMatchings.IsMirrorForm 4 4 ⋯ ⋯ M)",
+      "statement_sha256": "22d61670cd0afd43fcb4c977185355d705b6432fa320b2fbbe32404375d4c5c9"
+    },
+    {
+      "name": "LineGraphPerfectMatchings.thm_Fn",
+      "statement": "∀ (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR), Fintype.card (LineGraphPerfectMatchings.FVert kL kR) = kL + kR + 6 ∧ (LineGraphPerfectMatchings.familyGraph kL kR).IsRegularOfDegree 4 ∧ (LineGraphPerfectMatchings.familyGraph kL kR).edgeFinset.card = 2 * (kL + kR + 6) ∧ (LineGraphPerfectMatchings.familyGraph kL kR).IsHamiltonian ∧ LineGraphPerfectMatchings.IsEulerianGraph (LineGraphPerfectMatchings.familyGraph kL kR) ∧ (LineGraphPerfectMatchings.familyGraph kL kR).IsEdgeConnected 4 ∧ (∃ (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph), LineGraphPerfectMatchings.IsCrossedForm kL kR hkL hkR M) ∧ (∃ (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph), LineGraphPerfectMatchings.IsMirrorForm kL kR hkL hkR M) ∧ (∀ (M : (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph.Subgraph), LineGraphPerfectMatchings.IsCrossedForm kL kR hkL hkR M ∨ LineGraphPerfectMatchings.IsMirrorForm kL kR hkL hkR M → ¬LineGraphPerfectMatchings.HamCycleContains M) ∧ ¬LineGraphPerfectMatchings.HasPMHProperty (LineGraphPerfectMatchings.familyGraph kL kR).lineGraph",
+      "statement_sha256": "4a931c2685ff7aba967b543129b2834d7c125760e9157ab1e3c8f1c96dcef463"
+    },
+    {
+      "name": "LineGraphPerfectMatchings.thm_ring",
+      "statement": "∀ (r : ℕ) (hr5 : 5 ≤ r), r % 4 ≠ 0 → (LineGraphPerfectMatchings.ringGraph r).IsRegularOfDegree r ∧ (LineGraphPerfectMatchings.ringGraph r).IsHamiltonian ∧ Even (LineGraphPerfectMatchings.ringGraph r).edgeFinset.card ∧ (∃ (M : (LineGraphPerfectMatchings.ringGraph r).lineGraph.Subgraph), LineGraphPerfectMatchings.IsHubForm r hr5 M) ∧ (∀ (M : (LineGraphPerfectMatchings.ringGraph r).lineGraph.Subgraph), LineGraphPerfectMatchings.IsHubForm r hr5 M → ¬LineGraphPerfectMatchings.HamCycleContains M) ∧ ¬LineGraphPerfectMatchings.HasPMHProperty (LineGraphPerfectMatchings.ringGraph r).lineGraph ∧ (Even r → LineGraphPerfectMatchings.IsEulerianGraph (LineGraphPerfectMatchings.ringGraph r))",
+      "statement_sha256": "b647a76deb4b54ca63c8f301dc86adcfc58799235b3e6488d72d5629aa61b489"
+    }
+  ]
+}

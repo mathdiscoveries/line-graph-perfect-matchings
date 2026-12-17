@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
 title: "Regular Hamiltonian graphs whose line graphs have non-extendable perfect matchings"
-abstract: "The credited author built and directed the AI research agents that generated and checked this formalization. No human mathematician has yet refereed the proof."
+abstract: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

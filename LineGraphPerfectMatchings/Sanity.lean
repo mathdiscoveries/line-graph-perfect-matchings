@@ -8,16 +8,16 @@ module
 public import LineGraphPerfectMatchings
 
 /-!
-# Sanity Tests and Kernel-Bound Non-Vacuity Witnesses (`LineGraphPerfectMatchings.Sanity`)
+# Sanity Tests and Kernel-Bound Hypothesis-Satisfiability Witnesses (`LineGraphPerfectMatchings.Sanity`)
 
 Affirmative, negative, and planted-mutant definition tests for every custom `Defs`/`Spec`
 identifier (`IsEulerianGraph`, `IsP3Decomposition`, `HamCycleContains`, `HasPMHProperty`,
 `blockGraph`, `familyGraph`, `IsPortBlockForm`, `IsCrossedForm`, `IsMirrorForm`,
 `ringH`, `ringB`, `ringQ`, `hubGraph`, `ringBlockGraph`, `ringGraph`, `IsHubForm`), plus
-exact kernel-bound non-vacuity witnesses (`∃ ..., True`) for every frozen theorem in
+exact kernel-bound hypothesis-satisfiability witnesses (`∃ ..., True`) for every frozen theorem in
 `LineGraphPerfectMatchings.Spec`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false
@@ -210,9 +210,9 @@ def ringHMutant (r : ℕ) : ℕ := r - 1
 
 theorem mutant_ringH_rejected : ringH 7 = 8 ∧ ringHMutant 7 ≠ 8 := by decide
 
-/-! ## Exact kernel-bound non-vacuity witnesses for all frozen `Spec` theorems -/
+/-! ## Exact kernel-bound hypothesis-satisfiability witnesses for all frozen `Spec` theorems -/
 
-/-- Non-vacuity witness for `lem_p3`: `K_4` is connected and has 6 (even) edges. -/
+/-- Hypothesis-satisfiability witness for `lem_p3`: `K_4` is connected and has 6 (even) edges. -/
 theorem lem_p3_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj)
       (_ : G.Connected) (_ : Even G.edgeFinset.card), True := by
@@ -224,11 +224,11 @@ theorem lem_p3_nonvacuous :
     · exact (show (blockGraph 4).Adj u v by fin_cases u <;> fin_cases v <;> simp_all [blockGraph, blockAdj]).reachable
   · exact ⟨3, by decide⟩
 
-/-- Non-vacuity witness for `lem_paths`: `k = 4`. -/
+/-- Hypothesis-satisfiability witness for `lem_paths`: `k = 4`. -/
 theorem lem_paths_nonvacuous : ∃ (k : ℕ) (_ : 4 ≤ k), True :=
   ⟨4, Nat.le_refl 4, trivial⟩
 
-/-- Non-vacuity witness for `lem_run`: explicit port-block matching on `F_14` that is neither
+/-- Hypothesis-satisfiability witness for `lem_run`: explicit port-block matching on `F_14` that is neither
 crossed nor mirror (pairing middle edges `(46,47), (56,57), (68,69), (78,79)`), hence extends
 to a real Hamiltonian cycle `p` of `L(F_14)` containing `M` by `prop_f14count`! -/
 theorem lem_run_nonvacuous :
@@ -390,7 +390,7 @@ theorem lem_run_nonvacuous :
   obtain ⟨v, p, hp, hMsub⟩ := hext
   exact ⟨4, 4, Nat.le_refl 4, Nat.le_refl 4, M, hM_pb, v, p, hp, hMsub, trivial⟩
 
-/-- Non-vacuity witness for `lem_middle`: `F_14` with a crossed-form matching. -/
+/-- Hypothesis-satisfiability witness for `lem_middle`: `F_14` with a crossed-form matching. -/
 theorem lem_middle_nonvacuous :
     ∃ (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR)
       (M : (familyGraph kL kR).lineGraph.Subgraph)
@@ -398,11 +398,11 @@ theorem lem_middle_nonvacuous :
   obtain ⟨M, hM⟩ := (thm_Fn 4 4 (Nat.le_refl 4) (Nat.le_refl 4)).2.2.2.2.2.2.1
   exact ⟨4, 4, Nat.le_refl 4, Nat.le_refl 4, M, Or.inl hM, trivial⟩
 
-/-- Non-vacuity witness for `thm_Fn`: `k_L = 4, k_R = 4`. -/
+/-- Hypothesis-satisfiability witness for `thm_Fn`: `k_L = 4, k_R = 4`. -/
 theorem thm_Fn_nonvacuous : ∃ (kL kR : ℕ) (_ : 4 ≤ kL) (_ : 4 ≤ kR), True :=
   ⟨4, 4, Nat.le_refl 4, Nat.le_refl 4, trivial⟩
 
-/-- Non-vacuity witness for `lem_cut`: `C_4` split across `{s(1,2), s(3,0)}` into `{0,1}` and `{2,3}`. -/
+/-- Hypothesis-satisfiability witness for `lem_cut`: `C_4` split across `{s(1,2), s(3,0)}` into `{0,1}` and `{2,3}`. -/
 theorem lem_cut_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj)
       (e f : G.edgeSet) (_ : e ≠ f) (X Y : Set V)
@@ -456,7 +456,7 @@ theorem lem_cut_nonvacuous :
   · rw [Set.disjoint_left]; intro x hx hy; fin_cases x <;> simp [X, Y] at hx hy
   · ext x; fin_cases x <;> simp [X, Y]
 
-/-- Non-vacuity witness for `thm_ring`: `r = 5`. -/
+/-- Hypothesis-satisfiability witness for `thm_ring`: `r = 5`. -/
 theorem thm_ring_nonvacuous : ∃ (r : ℕ) (_ : 5 ≤ r) (_ : r % 4 ≠ 0), True :=
   ⟨5, Nat.le_refl 5, by decide, trivial⟩
 
