@@ -167,16 +167,16 @@
     },
     {
       "path": "LineGraphPerfectMatchings/fidelity.json",
-      "source_sha256": "435806e899a390ceae22ec94dbe8533b656fd2ba560a8373573288065bc21382",
-      "source_lines": 274,
-      "reader_sha256": "e57c43b9a4717c0c64380449ec14bfc78c69cf78581650306b3f4f13174ae77c",
-      "reader_lines": 247,
-      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+      "source_sha256": "4e5d7c0d8619d8d8d5e2963000434bf5d067b80aeea7ea878842d0ce8337eef8",
+      "source_lines": 279,
+      "reader_sha256": "c2598deb48908681b580d301d4a667ee2c891cf9a5fcc69f8222a1092931b818",
+      "reader_lines": 264,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "LineGraphPerfectMatchings/receipt.json",
-      "source_sha256": "b4b9f07c1335454e3994fdc278694a70facbf508403e31e4f70d412e3891fcff",
-      "source_lines": 4418,
+      "source_sha256": "b4e2687681e539fc76697714173a3f7c2657cef2f90be652e03a45f8b059c2dd",
+      "source_lines": 4420,
       "reader_sha256": "9cf1f0911cd89527e6a62bb7523e1509d4b6cfed74b0ed8393622b83cb4d1a67",
       "reader_lines": 3875,
       "summary": "standalone reader metadata export"
@@ -191,7 +191,7 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "51a41fe1bb1d3fd205fe50b25a8a929ec131035e4419bc80d5bd96ebca7ca7a4",
+      "source_sha256": "95c6a8ec9f1816de662f3865a50dd74cc6bd6dbbceded78d8906f1320a74658d",
       "source_lines": 193,
       "reader_sha256": "fdef3cc4c5a86e77340a94a17c21bc9abf9511a4ee73d5d66394481912e1e3f3",
       "reader_lines": 193,
