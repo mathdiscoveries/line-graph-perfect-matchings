@@ -1,0 +1,773 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "instant_witness",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "host_and_line_sizes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "survives_deletions",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "distinct_host_cycles",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "independent_matching_counts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "joint_middle_classification",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_crossed_fail",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_mirror_fail",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "distinct_forms",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_4_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_4_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_5_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_4_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_5_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_6_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_4_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_5_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_6_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_7_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_4_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_5_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_6_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_7_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family_8_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "every_ordered_split",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "block_count_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "block_count_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "block_count_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "block_count_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_size_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_structure_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_size_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_structure_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_size_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_structure_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_size_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_structure_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_size_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_structure_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_size_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_structure_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_size_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ring_size_14",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "bad_pairings": {
+      "auxiliary": false,
+      "key": "bad_pairings",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "block4": {
+      "auxiliary": false,
+      "key": "block4",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "block5": {
+      "auxiliary": false,
+      "key": "block5",
+      "note": "",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "block6": {
+      "auxiliary": false,
+      "key": "block6",
+      "note": "",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "block7": {
+      "auxiliary": false,
+      "key": "block7",
+      "note": "",
+      "ratio": null,
+      "raw": "112",
+      "tex": "112",
+      "word": "one hundred twelve"
+    },
+    "crossed": {
+      "auxiliary": false,
+      "key": "crossed",
+      "note": "",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "deletions": {
+      "auxiliary": false,
+      "key": "deletions",
+      "note": "",
+      "ratio": null,
+      "raw": "3682",
+      "tex": "3682",
+      "word": "three thousand six hundred eighty-two"
+    },
+    "f14_edges": {
+      "auxiliary": false,
+      "key": "f14_edges",
+      "note": "",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "f14_fail": {
+      "auxiliary": false,
+      "key": "f14_fail",
+      "note": "",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "f14_total": {
+      "auxiliary": false,
+      "key": "f14_total",
+      "note": "",
+      "ratio": null,
+      "raw": "353280",
+      "tex": "353,280",
+      "word": "three hundred fifty-three thousand two hundred eighty"
+    },
+    "f14_vertices": {
+      "auxiliary": false,
+      "key": "f14_vertices",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "family_splits": {
+      "auxiliary": false,
+      "key": "family_splits",
+      "note": "",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "first_order": {
+      "auxiliary": false,
+      "key": "first_order",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "host_cycles": {
+      "auxiliary": false,
+      "key": "host_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "256",
+      "tex": "256",
+      "word": "two hundred fifty-six"
+    },
+    "joint_pairings": {
+      "auxiliary": false,
+      "key": "joint_pairings",
+      "note": "",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "last_order": {
+      "auxiliary": false,
+      "key": "last_order",
+      "note": "",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "line_edges": {
+      "auxiliary": false,
+      "key": "line_edges",
+      "note": "",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "line_vertices": {
+      "auxiliary": false,
+      "key": "line_vertices",
+      "note": "",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "local_pairings": {
+      "auxiliary": false,
+      "key": "local_pairings",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "mirror": {
+      "auxiliary": false,
+      "key": "mirror",
+      "note": "",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "ring10_b": {
+      "auxiliary": false,
+      "key": "ring10_b",
+      "note": "",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "ring10_degree": {
+      "auxiliary": false,
+      "key": "ring10_degree",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "ring10_e": {
+      "auxiliary": false,
+      "key": "ring10_e",
+      "note": "",
+      "ratio": null,
+      "raw": "540",
+      "tex": "540",
+      "word": "five hundred forty"
+    },
+    "ring10_h": {
+      "auxiliary": false,
+      "key": "ring10_h",
+      "note": "",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "ring10_v": {
+      "auxiliary": false,
+      "key": "ring10_v",
+      "note": "",
+      "ratio": null,
+      "raw": "108",
+      "tex": "108",
+      "word": "one hundred eight"
+    },
+    "ring11_b": {
+      "auxiliary": false,
+      "key": "ring11_b",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "ring11_degree": {
+      "auxiliary": false,
+      "key": "ring11_degree",
+      "note": "",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "ring11_e": {
+      "auxiliary": false,
+      "key": "ring11_e",
+      "note": "",
+      "ratio": null,
+      "raw": "990",
+      "tex": "990",
+      "word": "nine hundred ninety"
+    },
+    "ring11_h": {
+      "auxiliary": false,
+      "key": "ring11_h",
+      "note": "",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "ring11_v": {
+      "auxiliary": false,
+      "key": "ring11_v",
+      "note": "",
+      "ratio": null,
+      "raw": "180",
+      "tex": "180",
+      "word": "one hundred eighty"
+    },
+    "ring13_b": {
+      "auxiliary": false,
+      "key": "ring13_b",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "ring13_degree": {
+      "auxiliary": false,
+      "key": "ring13_degree",
+      "note": "",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "ring13_e": {
+      "auxiliary": false,
+      "key": "ring13_e",
+      "note": "",
+      "ratio": null,
+      "raw": "1170",
+      "tex": "1170",
+      "word": "one thousand one hundred seventy"
+    },
+    "ring13_h": {
+      "auxiliary": false,
+      "key": "ring13_h",
+      "note": "",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "ring13_v": {
+      "auxiliary": false,
+      "key": "ring13_v",
+      "note": "",
+      "ratio": null,
+      "raw": "180",
+      "tex": "180",
+      "word": "one hundred eighty"
+    },
+    "ring14_b": {
+      "auxiliary": false,
+      "key": "ring14_b",
+      "note": "",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "ring14_degree": {
+      "auxiliary": false,
+      "key": "ring14_degree",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "ring14_e": {
+      "auxiliary": false,
+      "key": "ring14_e",
+      "note": "",
+      "ratio": null,
+      "raw": "1456",
+      "tex": "1456",
+      "word": "one thousand four hundred fifty-six"
+    },
+    "ring14_h": {
+      "auxiliary": false,
+      "key": "ring14_h",
+      "note": "",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "ring14_v": {
+      "auxiliary": false,
+      "key": "ring14_v",
+      "note": "",
+      "ratio": null,
+      "raw": "208",
+      "tex": "208",
+      "word": "two hundred eight"
+    },
+    "ring5_b": {
+      "auxiliary": false,
+      "key": "ring5_b",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "ring5_degree": {
+      "auxiliary": false,
+      "key": "ring5_degree",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "ring5_e": {
+      "auxiliary": false,
+      "key": "ring5_e",
+      "note": "",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "ring5_h": {
+      "auxiliary": false,
+      "key": "ring5_h",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "ring5_v": {
+      "auxiliary": false,
+      "key": "ring5_v",
+      "note": "",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "ring6_b": {
+      "auxiliary": false,
+      "key": "ring6_b",
+      "note": "",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "ring6_degree": {
+      "auxiliary": false,
+      "key": "ring6_degree",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "ring6_e": {
+      "auxiliary": false,
+      "key": "ring6_e",
+      "note": "",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "ring6_h": {
+      "auxiliary": false,
+      "key": "ring6_h",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "ring6_v": {
+      "auxiliary": false,
+      "key": "ring6_v",
+      "note": "",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "ring7_b": {
+      "auxiliary": false,
+      "key": "ring7_b",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "ring7_degree": {
+      "auxiliary": false,
+      "key": "ring7_degree",
+      "note": "",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "ring7_e": {
+      "auxiliary": false,
+      "key": "ring7_e",
+      "note": "",
+      "ratio": null,
+      "raw": "308",
+      "tex": "308",
+      "word": "three hundred eight"
+    },
+    "ring7_h": {
+      "auxiliary": false,
+      "key": "ring7_h",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "ring7_v": {
+      "auxiliary": false,
+      "key": "ring7_v",
+      "note": "",
+      "ratio": null,
+      "raw": "88",
+      "tex": "88",
+      "word": "eighty-eight"
+    },
+    "ring9_b": {
+      "auxiliary": false,
+      "key": "ring9_b",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "ring9_degree": {
+      "auxiliary": false,
+      "key": "ring9_degree",
+      "note": "",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "ring9_e": {
+      "auxiliary": false,
+      "key": "ring9_e",
+      "note": "",
+      "ratio": null,
+      "raw": "396",
+      "tex": "396",
+      "word": "three hundred ninety-six"
+    },
+    "ring9_h": {
+      "auxiliary": false,
+      "key": "ring9_h",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "ring9_v": {
+      "auxiliary": false,
+      "key": "ring9_v",
+      "note": "",
+      "ratio": null,
+      "raw": "88",
+      "tex": "88",
+      "word": "eighty-eight"
+    },
+    "rings_built": {
+      "auxiliary": false,
+      "key": "rings_built",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    }
+  }
+}
