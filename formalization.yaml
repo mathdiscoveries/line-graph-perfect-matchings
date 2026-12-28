@@ -138,6 +138,16 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Neighbouring background result on the PMH-property of prism and crossed prism graphs, not line graphs (not formalized here)."
+  - title: "Accordion graphs: Hamiltonicity, matchings and isomorphism with quartic circulants"
+    authors:
+      - "John Baptist Gauci"
+      - "Jean Paul Zerafa"
+    id: "arXiv:2011.04327"
+    type: paper
+    location: "https://arxiv.org/abs/2011.04327"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 

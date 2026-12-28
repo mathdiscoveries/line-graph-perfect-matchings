@@ -26,6 +26,7 @@ lake build
 - **F. Romaniello and J. P. Zerafa**, *"Betwixt and between 2-factor Hamiltonian and Perfect-Matching-Hamiltonian graphs"* (`https://arxiv.org/abs/2109.03060`, 2021) — a neighbouring result: the PMH-property for graphs built by star products; not about line graphs.
 - **D. Labbate and F. Romaniello**, *"An updated survey on 2-Factors of Regular Graphs"* (`https://arxiv.org/abs/2408.04642`, 2024) — a neighbouring result: a survey of 2-factors of regular graphs; it does not mention the line-graph problems.
 - **F. Colangelo and F. Romaniello**, *"The Perfect Matching Hamiltonian property in Prism and Crossed Prism graphs"* (`https://arxiv.org/abs/2411.09724`, 2024) — a neighbouring result: the PMH-property of prism and crossed prism graphs, not line graphs.
+- John Baptist Gauci, Jean Paul Zerafa, "Accordion graphs: Hamiltonicity, matchings and isomorphism with quartic circulants" ([arXiv:2011.04327](https://arxiv.org/abs/2011.04327)).
 
 ## Provenance and Review Status
 
