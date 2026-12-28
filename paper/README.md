@@ -6,7 +6,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 | --- | --- | --- | --- |
 | `paper/compute.py` | Reproduce the finite graph checks and emit their exact values. | Section 7 | 4 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
-| `paper/pmhgraphs.py` | Graphs, line graphs, P3-decompositions and an exact decider. | Section 7 | used by `compute.py` |
+| `paper/pmhgraphs.py` | Graphs, line graphs, P3-decompositions and an exact decider. | Sections 2, 7 | used by `compute.py` |
 
 ## What rests on a program
 
@@ -17,7 +17,7 @@ The paper's list of its claims ties no statement to a program.
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
 They need Python 3 and no other package.
 
-These files belong to the edition 2026-12-17-v4 of the paper.
+These files belong to the edition 2026-12-28-v5 of the paper.
 
 ## Checksums
 

@@ -198,7 +198,7 @@ def even_assignments(edges):
     """Every choice of an end (a centre) for each edge leaving an even
     number of edges at each vertex.  Edges off a spanning tree are free;
     tree edges are then forced from the leaves up (the proof of
-    Lemma 2.1 of the paper)."""
+    Lemma 5 of the paper)."""
     order, up = spanning_tree(edges)
     tree = set(up.values())
     free = [i for i in range(len(edges)) if i not in tree]
@@ -318,7 +318,7 @@ def matching(k_l, k_r, middle=CROSSED):
 
 def block_paths(k):
     """Two edge-disjoint Hamiltonian paths of the block's inner graph
-    covering all its edges (Lemma 3.1 of the paper)."""
+    covering all its edges (Lemma 6 of the paper)."""
     if k == 4:
         return [1, 0, 2, 3], [0, 3, 1, 2]
     if k % 2:
