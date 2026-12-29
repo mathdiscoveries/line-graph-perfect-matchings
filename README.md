@@ -1,4 +1,4 @@
-# Regular Hamiltonian graphs whose line graphs have non-extendable perfect matchings
+# Line Graphs Without PMH Property (Abreu et al. EJC 2021 Probs 11-12)
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
