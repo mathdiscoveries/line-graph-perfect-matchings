@@ -452,7 +452,8 @@ private theorem card_subtype_mem_nodup {α : Type*} [DecidableEq α] {L : List �
       _ = L.toFinset.card := Fintype.card_coe L.toFinset
   rw [Nat.card_eq_fintype_card, h1, List.toFinset_card_of_nodup hnd]
 
-/-! ## Section 3: Bijection between perfect matchings of `L(F_14)` and `Fin 28` involutions -/
+/-! ## Section 3: Bijection between perfect matchings of `L(F_14)` and involutions
+pairing adjacent indices in `List.range 28` under `f14AdjBool` and fixing all other naturals -/
 
 private noncomputable def pmEquivF14Inv :
     { M : (familyGraph 4 4).lineGraph.Subgraph // M.IsPerfectMatching } ≃
@@ -892,7 +893,7 @@ private theorem mid_toF14_inv (x : Nat) (h6 : 6 ≤ x) (h22 : x < 22) :
     midToF14 (f14ToMid x) = x := by
   unfold midToF14 f14ToMid; split_ifs <;> omega
 
--- Factorize a `Fin 28` involution into `(sL, sR, σL, σM, σR)` and combine back!
+-- Factorize a matching involution on `List.range 28` into `(sL, sR, σL, σM, σR)` and combine back!
 private abbrev Even4 := { s : Nat // s ∈ evenSubsets4 }
 
 private def factorInv (σ : Nat → Nat) (hσ : IsMatchInv f14AdjBool (List.range 28) σ) :

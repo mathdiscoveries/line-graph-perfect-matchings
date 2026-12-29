@@ -609,8 +609,8 @@ private theorem exists_nonnil_closed_trail {V : Type*} [Fintype V] [DecidableEq 
       exact ⟨by omega, y, p', hp'_trail, hp'_len⟩
     omega
 
-/-- Given a walk `q : G.Walk a b` with `a ∈ s` and an uncovered edge at `b`,
-find a vertex `z ∈ s` with an incident edge of `G` outside `E`. -/
+/-- If every edge in `E` has both endpoints in `s`, a walk from `a ∈ s` to a vertex `b`
+incident to an edge outside `E` lets us find such an edge incident to a vertex in `s`. -/
 private theorem exists_boundary_edge_of_walk {V : Type*} {G : SimpleGraph V}
     {a b : V} (q : G.Walk a b) (s : Set V) (E : Set (Sym2 V))
     (hs_edge : ∀ e ∈ E, ∀ x ∈ e, x ∈ s)

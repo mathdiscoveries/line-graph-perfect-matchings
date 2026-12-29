@@ -157,6 +157,9 @@
  Classical.choice,
  Quot.sound]
 'LineGraphPerfectMatchings.closedWalkOfList_support' depends on axioms: [propext, Quot.sound]
+'LineGraphPerfectMatchings.connected_induce_compl_singleton_of_hamCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'LineGraphPerfectMatchings.cor_problems' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.cycAdj_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.edgeSet_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -167,6 +170,9 @@
 'LineGraphPerfectMatchings.exists_isEulerian_of_even_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.exists_partner_of_p3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.familyGraph_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineGraphPerfectMatchings.familyGraph_vertexConnectivity_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'LineGraphPerfectMatchings.hamCycle_dropLast_head' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.hamCycle_dropLast_nodup' depends on axioms: [propext, Quot.sound]
 'LineGraphPerfectMatchings.hamCycle_isChain_support' depends on axioms: [propext]
@@ -202,6 +208,8 @@
 'LineGraphPerfectMatchings.nextHub_ne_prevHub' depends on axioms: [propext, Quot.sound]
 'LineGraphPerfectMatchings.nextHub_ne_self' depends on axioms: [propext, Quot.sound]
 'LineGraphPerfectMatchings.nextHub_prevHub' depends on axioms: [propext, Quot.sound]
+'LineGraphPerfectMatchings.no_hubForm_of_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineGraphPerfectMatchings.no_internal_pairing_of_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.prevHub_ne_self' depends on axioms: [propext, Quot.sound]
 'LineGraphPerfectMatchings.prevHub_nextHub' depends on axioms: [propext, Quot.sound]
 'LineGraphPerfectMatchings.prevHub_succ_mod' depends on axioms: [propext, Quot.sound]
@@ -215,6 +223,7 @@
 'LineGraphPerfectMatchings.ringBlockGraph_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.ringBlockGraph_even_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.ringBlockGraph_has_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineGraphPerfectMatchings.ringBlock_crossing_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.ringGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.ringGraph_eulerian_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.ringGraph_even_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -235,7 +244,9 @@
 'LineGraphPerfectMatchings.thm_Fn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.thm_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.two_crossing_edges_of_hamCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineGraphPerfectMatchings.two_edge_cut_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.two_hamCycles_familyGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineGraphPerfectMatchings.two_mul_inside_add_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.walkOfList_edges' depends on axioms: [propext]
 'LineGraphPerfectMatchings.walkOfList_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LineGraphPerfectMatchings.walkOfList_length' depends on axioms: [propext]

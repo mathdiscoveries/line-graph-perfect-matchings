@@ -16,9 +16,10 @@ Reusable graph-walk machinery:
 - `isEdgeConnected_four_of_two_hamCycles` & `isEulerian_of_two_hamCycles`: two edge-disjoint
   Hamiltonian cycles imply 4-edge-connectivity (and Eulerianity when covering all edges).
 - Cyclic-order lemmas on `Walk.IsHamiltonianCycle` (`support.dropLast`, `reverse`, cyclic edges).
-- `lem_cut` (Lemma 9): across a two-edge cut `{e, f}` separating `X` and `Y`, every Hamiltonian
-  cycle of `L(G)` traverses `e`, all edges of `G[X]` in one stretch, `f`, and all edges of
-  `G[Y]` in one stretch (up to reversal).
+- `lem_cut` (Lemma 9) applies when deleting distinct edges `e, f` of a finite simple graph `G`
+  leaves exactly two components with vertex sets `X, Y`, and both `G[X]` and `G[Y]` have edges.
+  Starting at `e` and choosing the direction appropriately, every Hamiltonian cycle of `L(G)`
+  visits `e`, all edges of `G[X]`, `f`, then all edges of `G[Y]`.
 -/
 
 set_option autoImplicit false
@@ -223,7 +224,10 @@ theorem closedWalkOfList_isHamiltonianCycle {V : Type*} [DecidableEq V] {G : Sim
     rw [htail, htail_perm.count_eq]
     exact List.count_eq_one_of_mem hnodup (hmem v)
 
-/-! ## Two edge-disjoint Hamiltonian cycles → 4-edge-connected and Eulerian -/
+/-! ## Two edge-disjoint Hamiltonian cycles give 4-edge-connectivity
+
+If the cycles start at the same vertex and together cover all edges, concatenating them
+gives an Eulerian circuit. -/
 
 theorem edgeSet_rotate {V : Type*} [DecidableEq V] {G : SimpleGraph V}
     {v a : V} (c : G.Walk v v) (ha : a ∈ c.support) :

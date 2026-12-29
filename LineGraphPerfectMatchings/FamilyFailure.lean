@@ -14,10 +14,11 @@ Proves:
 - `hamCycle_pair_list`: every Hamiltonian cycle of `H` containing a perfect matching `M`
   decomposes (after rotation) into a cyclic list of `M`-matched pairs.
 - `lem_run` (Lemma 7): each side (`E_L` and `E_R`) forms one contiguous stretch of any
-  Hamiltonian cycle of `L(F(k_L, k_R))` containing a crossed or mirror matching, beginning and
+  Hamiltonian cycle of `L(F(k_L, k_R))` containing a matching of port-block form, beginning and
   ending with the two port pairs and flanked by middle edges at distinct ports.
 - `lem_middle` (Lemma 8): no Hamiltonian cycle of `L(F(k_L, k_R))` contains a crossed or mirror
-  matching (reducing via `lem_run` to a finite 6-unit cycle check discharged by `decide`).
+  matching (using `side_stretch_of_two_port_pairs` on both sides and checking the six units
+  by `cases isMirror <;> rfl` in `no_six_unit_cycle`).
 - `thm_Fn` (Theorem 1): complete assembly of structure and failure for `F(k_L, k_R)`.
 -/
 
@@ -32,7 +33,8 @@ open SimpleGraph
 
 /-! ## Cyclic adjacency and pair decomposition of a Hamiltonian cycle containing `M` -/
 
-/-- Rotate a list `L` by `k` positions (`L.drop k ++ L.take k`). -/
+/-- Rotating a Hamiltonian cycle to `u` moves the prefix before `u` to the end of the
+vertex list once the repeated final vertex is omitted. -/
 theorem rotate_support_dropLast {V : Type*} [DecidableEq V] {G : SimpleGraph V}
     {v u : V} (p : G.Walk v v) (hp : p.IsHamiltonianCycle)
     (l₁ l₂ : List V) (hsplit : p.support.dropLast = l₁ ++ u :: l₂) :
@@ -353,7 +355,7 @@ theorem hamCycle_pair_list {W : Type*} [DecidableEq W] {H : SimpleGraph W}
     have h3 := hq.isCycle.three_le_length
     change q.length + 1 = L.length + 1 at hlen1
     omega
-  -- Prove by induction on `k` (even index) that `L.drop (2 * k)` decomposes into M-pairs!
+  -- Induct on the bound `n` for the suffix length, keeping the prefix in whole pairs of `M`.
   have hdecomp : ∀ (n : ℕ) (pref suff : List W),
       L = pref ++ suff →
       suff.length ≤ n →
@@ -560,10 +562,11 @@ theorem hamCycle_pair_list {W : Type*} [DecidableEq W] {H : SimpleGraph W}
 
 /-! ## Generic "one stretch per side" lemma (`side_stretch_of_two_port_pairs`) -/
 
-/-- General cyclic-pair-list stretch lemma: if a subset `S` of vertices is closed under pairs in
-`ps`, has an outside pair, has a non-port pair inside `S`, and any edge between `S` and `Sᶜ`
-exits `S` through one of two port pairs `P0 ≠ P1`, then `ps` rotates to `s_ps ++ t_ps` where
-`s_ps` is all pairs in `S`, begins with one port pair and ends with the other. -/
+/-- Let `ps` be a cyclic list of pairs with no repeated vertex in its flattening and with
+the last vertex of each pair adjacent to the first of the next. Suppose `S` is closed under
+pairing, with a pair outside and a non-port pair inside. If only the two distinct port pairs
+`P0` and `P1` can meet the outside from within `S`, some rotation starts with all the pairs
+in `S` in one stretch, beginning with one port pair and ending with the other. -/
 private theorem side_stretch_of_two_port_pairs {W : Type*} [DecidableEq W] {H : SimpleGraph W}
     (ps : List (W × W)) (hps_ne : ps ≠ [])
     (hflat_nd : (ps.flatMap (fun ab => [ab.1, ab.2])).Nodup)
@@ -1618,7 +1621,7 @@ theorem lem_run (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR)
           (ps.drop k ++ ps.take k).flatMap (fun ab => [ab.1, ab.2]) := by
         rw [hdk, List.flatMap_append]; simp
       rw [h1, hrot, List.flatMap_append]
-  -- Helper: check `t_ps` has length ≥ 2 (so `t_ps.flatMap = a :: rest ++ [b]`)
+  -- Split off the first and last vertices after flattening `t_ps`, handling a single pair separately.
   have hflat_split_ge2 : ∀ (tA tB : (familyGraph kL kR).edgeSet × (familyGraph kL kR).edgeSet)
       (t_mid : List ((familyGraph kL kR).edgeSet × (familyGraph kL kR).edgeSet)),
       ∃ rest : List (familyGraph kL kR).edgeSet,

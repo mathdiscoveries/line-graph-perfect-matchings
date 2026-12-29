@@ -10,8 +10,9 @@ public import LineGraphPerfectMatchings
 /-!
 # LineGraphPerfectMatchings Verification Entrypoint
 
-Each explicitly listed public theorem exported by this library has its axiom footprint printed below and
-restricted strictly to `{propext, Classical.choice, Quot.sound}` (`allow_native_decide: false`).
+The `#print axioms` commands report dependencies for each declaration explicitly listed below.
+They do not enforce the axiom policy. For the nine compared theorems, `comparator.json`
+permits `propext`, `Classical.choice` and `Quot.sound`.
 Compiler-generated auxiliary theorems (such as `*.eq_1`, `*.eq_def`, `*.congr_simp`)
 are not separately queried.
 -/
@@ -173,6 +174,7 @@ are not separately queried.
 #print axioms LineGraphPerfectMatchings.closedWalkOfList_edges
 #print axioms LineGraphPerfectMatchings.closedWalkOfList_isHamiltonianCycle
 #print axioms LineGraphPerfectMatchings.closedWalkOfList_support
+#print axioms LineGraphPerfectMatchings.connected_induce_compl_singleton_of_hamCycle
 #print axioms LineGraphPerfectMatchings.cor_problems
 #print axioms LineGraphPerfectMatchings.cycAdj_neighbors
 #print axioms LineGraphPerfectMatchings.edgeSet_rotate
@@ -183,6 +185,7 @@ are not separately queried.
 #print axioms LineGraphPerfectMatchings.exists_isEulerian_of_even_degree
 #print axioms LineGraphPerfectMatchings.exists_partner_of_p3
 #print axioms LineGraphPerfectMatchings.familyGraph_structure
+#print axioms LineGraphPerfectMatchings.familyGraph_vertexConnectivity_two
 #print axioms LineGraphPerfectMatchings.hamCycle_dropLast_head
 #print axioms LineGraphPerfectMatchings.hamCycle_dropLast_nodup
 #print axioms LineGraphPerfectMatchings.hamCycle_isChain_support
@@ -216,6 +219,8 @@ are not separately queried.
 #print axioms LineGraphPerfectMatchings.nextHub_ne_prevHub
 #print axioms LineGraphPerfectMatchings.nextHub_ne_self
 #print axioms LineGraphPerfectMatchings.nextHub_prevHub
+#print axioms LineGraphPerfectMatchings.no_hubForm_of_four_dvd
+#print axioms LineGraphPerfectMatchings.no_internal_pairing_of_four_dvd
 #print axioms LineGraphPerfectMatchings.prevHub_ne_self
 #print axioms LineGraphPerfectMatchings.prevHub_nextHub
 #print axioms LineGraphPerfectMatchings.prevHub_succ_mod
@@ -227,6 +232,7 @@ are not separately queried.
 #print axioms LineGraphPerfectMatchings.ringBlockGraph_degree
 #print axioms LineGraphPerfectMatchings.ringBlockGraph_even_edges
 #print axioms LineGraphPerfectMatchings.ringBlockGraph_has_edge
+#print axioms LineGraphPerfectMatchings.ringBlock_crossing_ncard
 #print axioms LineGraphPerfectMatchings.ringGraph_connected
 #print axioms LineGraphPerfectMatchings.ringGraph_eulerian_of_even
 #print axioms LineGraphPerfectMatchings.ringGraph_even_edges
@@ -247,7 +253,9 @@ are not separately queried.
 #print axioms LineGraphPerfectMatchings.thm_Fn
 #print axioms LineGraphPerfectMatchings.thm_ring
 #print axioms LineGraphPerfectMatchings.two_crossing_edges_of_hamCycle
+#print axioms LineGraphPerfectMatchings.two_edge_cut_parity
 #print axioms LineGraphPerfectMatchings.two_hamCycles_familyGraph
+#print axioms LineGraphPerfectMatchings.two_mul_inside_add_crossing
 #print axioms LineGraphPerfectMatchings.walkOfList_edges
 #print axioms LineGraphPerfectMatchings.walkOfList_isHamiltonian
 #print axioms LineGraphPerfectMatchings.walkOfList_length

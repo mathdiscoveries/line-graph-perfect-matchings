@@ -1,115 +1,126 @@
 {
   "schema_version": 2,
-  "target": "LineGraphPerfectMatchings",
-  "spec_module": "Challenge",
-  "sources_sha256": "7d967356a9b5df02b84d82496f50aed3e24b154d4fc3e0ac6780abd1f2b17d8d",
-  "spec_sha256": "c2ee1c0e28a870aa26740b311e3c1e6354b30260eb45ea0323962839564f8437",
-  "scope": {
-    "axiom_reports": 236,
-    "specification_definitions": 60,
-    "compared_theorems": 9,
-    "supporting": 227,
-    "note": "axiom_reports counts the 236 explicitly listed standalone #print axioms queries in LineGraphPerfectMatchings/Verify.lean. It excludes Sanity.lean, definitions and compiler-generated auxiliaries such as *.eq_1. It is not a count of all public library declarations."
-  },
-  "external_hypotheses": [],
   "discipline": "pure-math",
+  "sources_sha256": "b3c3248ecf4b9e52ec77fb9168728c4aaf21f51b74fd530656d78de6dbf6ff10",
+  "scope": {
+    "axiom_reports": 243,
+    "compared_theorems": 9,
+    "supporting": 234,
+    "note": "LineGraphPerfectMatchings/Verify.lean runs #print axioms on 243 declarations: the 9 library theorems that prove the statements compared in Challenge.lean and 234 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Some helpers have no separate query."
+  },
   "claims": [
     {
-      "claim_id": "thm:Fn",
-      "informal_statement": "Theorem 1 (`thm:Fn`): For all integers `k_L, k_R ≥ 4` with `n = k_L + k_R + 6`, `F = F(k_L, k_R)` is simple, 4-regular, Hamiltonian, Eulerian, 4-edge-connected, has `2n` edges, admits perfect matchings of both crossed and mirror form in `L(F)`, and no Hamiltonian cycle of `L(F)` contains a perfect matching of crossed or mirror form (so `L(F)` lacks the PMH-property).",
-      "fidelity": "exact",
-      "counts_as_lean": true,
+      "id": "C1",
+      "claim_id": "C1",
       "is_main": true,
+      "informal_statement": "Theorem 1 (`thm:Fn`): For all integers `k_L, k_R ≥ 4` with `n = k_L + k_R + 6`, `F = F(k_L, k_R)` is simple, 4-regular, Hamiltonian, Eulerian, 4-edge-connected, has `2n` edges, admits perfect matchings of both crossed and mirror form in `L(F)`, and no Hamiltonian cycle of `L(F)` contains a perfect matching of crossed or mirror form (so `L(F)` lacks the PMH-property).",
       "lean_theorem": "LineGraphPerfectMatchings.thm_Fn",
       "lean_statement_sha256": "4a931c2685ff7aba967b543129b2834d7c125760e9157ab1e3c8f1c96dcef463",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Both block sizes vary independently over all integers at least four, represented by naturals. The simple graph has order kL+kR+6, twice that many edges, degree four, a Hamiltonian cycle, a closed Euler tour and edge connectivity at least four. The two forms each require a perfect matching, the port pairs and separate block pairings. Lean supplies both forms, rules out extension of every matching of either form and negates PMH. Taking kL=4 and kR=n−10 gives every order n≥14 as in cor_problems.",
       "witness_coverage": "required",
       "nonvacuous_witness": "LineGraphPerfectMatchings.Sanity.thm_Fn_nonvacuous"
     },
     {
-      "claim_id": "thm:ring",
-      "informal_statement": "Theorem 2 (`thm:ring`): For every integer `r ≥ 5` not divisible by `4`, the ring `R_r` is simple, `r`-regular, Hamiltonian, of even size, admits a hub-form perfect matching of `L(R_r)`, no Hamiltonian cycle of `L(R_r)` contains a hub-form perfect matching (so `L(R_r)` lacks the PMH-property), and when `r` is even `R_r` is also Eulerian.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
+      "id": "C2",
+      "claim_id": "C2",
       "is_main": true,
+      "informal_statement": "Theorem 2 (`thm:ring`): For every integer `r ≥ 5` not divisible by `4`, the ring `R_r` is simple, `r`-regular, Hamiltonian, of even size, admits a hub-form perfect matching of `L(R_r)`, no Hamiltonian cycle of `L(R_r)` contains a hub-form perfect matching (so `L(R_r)` lacks the PMH-property), and when `r` is even `R_r` is also Eulerian.",
       "lean_theorem": "LineGraphPerfectMatchings.thm_ring",
       "lean_statement_sha256": "b647a76deb4b54ca63c8f301dc86adcfc58799235b3e6488d72d5629aa61b489",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For each r≥5 with nonzero residue modulo four, ringGraph uses the complete graphs in residues one and two and the cycle complements in residue three, deleting the specified block edge. IsHubForm pairs the incoming and outgoing cuts at each hub and preserves each internal edge class. Lean proves simplicity by type, regularity, Hamiltonicity, even size, existence of a hub matching, failure of every such extension and failure of PMH. The same ring is Eulerian whenever r is even.",
       "witness_coverage": "required",
       "nonvacuous_witness": "LineGraphPerfectMatchings.Sanity.thm_ring_nonvacuous"
     },
     {
-      "claim_id": "cor:problems",
-      "informal_statement": "Corollary 3 (`cor:problems`): Problems 11 and 12 of Abreu et al. (EJC 2021) have the answer no: - Problem 11: counterexamples exist for `r = 4` on every order `n ≥ 14`, and for every `r ≥ 5` not divisible by `4`; - Problem 12: counterexamples exist (every `F(k_L, k_R)` with `k_L, k_R ≥ 4` and every `R_r` with `r ≥ 5`, `r` even, `4 ∤ r` is Eulerian, Hamiltonian, of even size, with `¬ HasPMHProperty L(G)`).",
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "Corollary 3 (`cor:problems`): Problems 11 and 12 of Abreu et al. (EJC 2021) have the answer no: - Problem 11: counterexamples exist for `r = 4` on every order `n ≥ 14`, and for every `r ≥ 5` not divisible by `4` there is a connected one of order greater than two; - Problem 12: counterexamples exist (every `F(k_L, k_R)` with `k_L, k_R ≥ 4` and every `R_r` with `r ≥ 5`, `r` even, `4 ∤ r` is Eulerian, Hamiltonian, of even size, with `¬ HasPMHProperty L(G)`).",
+      "lean_theorem": "LineGraphPerfectMatchings.cor_problems",
+      "lean_statement_sha256": "fa946777f22f5d32bc254216a4811785978624741add049b25502411a30e107b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_theorem": "LineGraphPerfectMatchings.cor_problems",
-      "lean_statement_sha256": "aec06c226b5ad53c6c863668f2b2999be1eb452d3d4055496ee83e583ee441e3",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "justification": "All four clauses include even edge count, Hamiltonicity and line-graph PMH failure. The first uses F(4,n−10) at every order n≥14 with all the required degree, Euler tour and cut properties. The second gives connected examples of order above two for each eligible higher degree, Eulerian when even. The last two cover every named family member and eligible even ring with Euler tours. For these named graphs thm_Fn gives order and edge connectivity, while ringGraph_connected and ringGraph_hamiltonianCycle give connectivity and order at least three for the rings. These are counterexamples to both stated questions.",
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "prop:f14count",
-      "informal_statement": "Proposition 4 (`prop:f14count`): For `F_14 = F(4, 4)`, the line graph `L(F_14)` has exactly 353,280 perfect matchings; exactly 128 lie in no Hamiltonian cycle of `L(F_14)`, and these are precisely the matchings of crossed form (64) and mirror form (64).",
-      "fidelity": "exact",
-      "counts_as_lean": true,
+      "id": "C4",
+      "claim_id": "C4",
       "is_main": true,
+      "informal_statement": "Proposition 4 (`prop:f14count`): For `F_14 = F(4, 4)`, the line graph `L(F_14)` has exactly 353,280 perfect matchings; exactly 128 lie in no Hamiltonian cycle of `L(F_14)`, and these are precisely the matchings of crossed form (64) and mirror form (64).",
       "lean_theorem": "LineGraphPerfectMatchings.prop_f14count",
       "lean_statement_sha256": "22d61670cd0afd43fcb4c977185355d705b6432fa320b2fbbe32404375d4c5c9",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "lem:p3",
-      "informal_statement": "Every connected graph with an even number of edges has a P3-decomposition.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "The counts range over perfect matching subgraphs of the actual line graph of familyGraph 4 4. There are 353280 in total and 128 without an extension. Lean proves the pointwise equivalence of failure with crossed or mirror form under perfection. The forms are disjoint and have 64 matching subgraphs each. The finite factorization counts each matching once regardless of how many cycles contain it.",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
       "is_main": false,
+      "informal_statement": "> Every connected graph with an even number of edges has a P3-decomposition.",
       "lean_theorem": "LineGraphPerfectMatchings.lem_p3",
       "lean_statement_sha256": "7a7426620b74682ca408fa1a6db2a1b984666ee71abbd4110077ad4b1e7dda2d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The quantifiers cover arbitrary finite connected simple graphs with even edge count, including zero. The decidability instances are available classically. IsP3Decomposition is a perfect matching on the line graph, exactly a partition of the host edges into pairs of distinct incident edges, with no induced-path requirement.",
       "witness_coverage": "required",
       "nonvacuous_witness": "LineGraphPerfectMatchings.Sanity.lem_p3_nonvacuous"
     },
     {
-      "claim_id": "lem:paths",
-      "informal_statement": "Lemma 6 (`lem:paths`): For every `k ≥ 4`, the edges of `B_k` split into two edge-disjoint Hamiltonian paths, one from `x₁` to `y₁` and one from `x₂` to `y₂`, with `{x₁, x₂} = {0, 1}` and `{y₁, y₂} = {2, 3}`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
+      "id": "C6",
+      "claim_id": "C6",
       "is_main": false,
+      "informal_statement": "Lemma 6 (`lem:paths`): For every `k ≥ 4`, the edges of `B_k` split into two edge-disjoint Hamiltonian paths, one from `x₁` to `y₁` and one from `x₂` to `y₂`, with `{x₁, x₂} = {0, 1}` and `{y₁, y₂} = {2, 3}`.",
       "lean_theorem": "LineGraphPerfectMatchings.lem_paths",
       "lean_statement_sha256": "0412b92418e6233fe15959326790909d13e037a868fd36b83dcdcc179331a447",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For k≥4, including the complete block at four, the two walks each visit every vertex exactly once. Their start and end sets are exactly {0,1} and {2,3}, respectively. Disjointness and equality of the union to the entire block edge set give the required partition without prescribing an extra endpoint pairing.",
       "witness_coverage": "required",
       "nonvacuous_witness": "LineGraphPerfectMatchings.Sanity.lem_paths_nonvacuous"
     },
     {
-      "claim_id": "lem:run",
-      "informal_statement": "Lemma 7 (`lem:run`): Let `M` have port-block form (in particular, crossed or mirror form) and let `p` be a Hamiltonian cycle of `L(F(k_L, k_R))` containing `M`. Then `E_L` forms one contiguous stretch of `p` starting with one left port pair and ending with the other, with middle edges at ports `4` and `5` just before and after; and the same holds for `E_R` with ports `8` and `9`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
+      "id": "C7",
+      "claim_id": "C7",
       "is_main": false,
+      "informal_statement": "Lemma 7 (`lem:run`): Let `M` have port-block form (in particular, crossed or mirror form) and let `p` be a Hamiltonian cycle of `L(F(k_L, k_R))` containing `M`. Then `E_L` forms one contiguous stretch of `p` starting with one left port pair and ending with the other, with middle edges at ports `4` and `5` just before and after; and the same holds for `E_R` with ports `8` and `9`.",
       "lean_theorem": "LineGraphPerfectMatchings.lem_run",
       "lean_statement_sha256": "3a587291f72eb5abe6dd6798aee3684e313d26d41295ec3c68db9d19552de8e4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The hypothesis is any port-block perfect matching and any Hamiltonian cycle containing all its edges. Each side is an exact prefix after its own rotation of that same cycle with the repeated endpoint removed. Membership in the prefix is equivalent to side membership. Its first and last pairs are exactly the two port pairs in either order. The adjacent outside vertices are middle edges meeting opposite ports, 4 and 5 on the left and 8 and 9 on the right.",
       "witness_coverage": "required",
       "nonvacuous_witness": "LineGraphPerfectMatchings.Sanity.lem_run_nonvacuous"
     },
     {
-      "claim_id": "lem:middle",
-      "informal_statement": "Lemma 8 (`lem:middle`): Under the hypotheses of Lemma 7, no Hamiltonian cycle of `L(F(k_L, k_R))` contains a perfect matching of crossed or mirror form.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
+      "id": "C8",
+      "claim_id": "C8",
       "is_main": false,
+      "informal_statement": "Lemma 8 (`lem:middle`): For `k_L, k_R ≥ 4`, no Hamiltonian cycle of `L(F(k_L, k_R))` contains a perfect matching of crossed or mirror form.",
       "lean_theorem": "LineGraphPerfectMatchings.lem_middle",
       "lean_statement_sha256": "bcf041708f16ae0dc4a3c3571831b64d78a3c61e9cb22edc864093a9c8b928af",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Throughout the stated range kL,kR≥4 each form includes perfection, all four port pairs, separate internal block pairings and exactly the prescribed middle pairs. Interchanging 8 and 9 gives the mirror pattern. For every matching satisfying either form Lean negates the existence of a Hamiltonian cycle containing its entire edge set.",
       "witness_coverage": "required",
       "nonvacuous_witness": "LineGraphPerfectMatchings.Sanity.lem_middle_nonvacuous"
     },
     {
-      "claim_id": "lem:cut",
-      "informal_statement": "Lemma 9 (`lem:cut`): Let `e, f` be distinct edges of `G` such that `G - {e, f}` has exactly two connected components with vertex sets `X` and `Y`, and suppose `G[X]` and `G[Y]` both have edges. Then every Hamiltonian cycle of `L(G)` consists of `e`, all edges of `G[X]` in one stretch, `f`, and all edges of `G[Y]` in one stretch, in this cyclic order up to reversal.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
+      "id": "C9",
+      "claim_id": "C9",
       "is_main": false,
+      "informal_statement": "Lemma 9 (`lem:cut`): Let `e, f` be distinct edges of `G` such that `G - {e, f}` has exactly two connected components with vertex sets `X` and `Y`, and suppose `G[X]` and `G[Y]` both have edges. Then every Hamiltonian cycle of `L(G)` consists of `e`, all edges of `G[X]` in one stretch, `f`, and all edges of `G[Y]` in one stretch, in this cyclic order up to reversal.",
       "lean_theorem": "LineGraphPerfectMatchings.lem_cut",
       "lean_statement_sha256": "1923acdc0b6584979a00d14737a528b162b074ce1232c222dff0c981ce0a8adf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Distinct actual edges are deleted. Disjoint nonempty covering sets and the reachability equivalence express exactly two components. The internal adjacency witnesses refer to the original graph. No crossing hypothesis is added. For any Hamiltonian cycle the rotation at e or its reverse has cyclic list e, sX, f, sY. The two membership equivalences give precisely all internal edges on the respective sides, with no repetitions by Hamiltonicity.",
       "witness_coverage": "required",
       "nonvacuous_witness": "LineGraphPerfectMatchings.Sanity.lem_cut_nonvacuous"
     }
@@ -118,147 +129,150 @@
     {
       "declaration": "LineGraphPerfectMatchings.blockAdj",
       "kind": "modulo_operator",
-      "justification": "For i,j : Fin k, i.val < k forces k > 0. Both differences modulo k therefore give genuine residues. Testing 1 and 2 in both orders implements ±1 and ±2, with the k = 4 disjunct accepting every distinct pair."
+      "justification": "On Fin k, an index implies k>0. The two directed residues recover steps ±1 and ±2. The separate k=4 branch keeps every distinct pair."
     },
     {
       "declaration": "LineGraphPerfectMatchings.blockAdj",
       "kind": "nat_truncating_sub",
-      "justification": "The coercions are to ℕ. Since i.val < k ≤ j.val + k and j.val < k ≤ i.val + k, both shifted differences are strictly positive before reduction. Neither can saturate at zero."
+      "justification": "For i,j<k, both j+k≥i and i+k≥j hold, so neither padded difference can truncate."
     },
     {
       "declaration": "LineGraphPerfectMatchings.cor_problems",
       "kind": "modulo_operator",
-      "justification": "Both degree quantifiers use r % 4 ≠ 0 with literal positive divisor 4 and 5 ≤ r. The second conjunct admits residues 1, 2, 3. The fourth also assumes Even r, leaving residue 2. The order and family conjuncts have no residue test."
+      "justification": "The higher-degree clauses exclude exactly multiples of four by testing remainder modulo four. The last clause also requires even r, leaving residue two."
     },
     {
       "declaration": "LineGraphPerfectMatchings.hubAdj",
       "kind": "modulo_operator",
-      "justification": "The branch test uses modulus 4. With H = ringH r, a hub index i : Fin H forces H > 0. In residue 3 the two remainders modulo H exclude the two directions of a unit step, precisely the cycle neighbours."
+      "justification": "With h=ringH r, the Fin h indices imply h>0. In residue three the two directed residues exclude both cyclic neighbors, including the wraparound pair."
     },
     {
       "declaration": "LineGraphPerfectMatchings.hubAdj",
       "kind": "nat_truncating_sub",
-      "justification": "Put H = ringH r. Both hub values are below H, hence j.val + H exceeds i.val and i.val + H exceeds j.val. The natural differences compute the indicated shifted differences even across the cycle boundary."
+      "justification": "Both hub indices are below h. Adding h before subtracting the other index preserves the full difference in both directions."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableEqFVert.decEq",
       "kind": "shadows_library_name",
-      "justification": "The result type is Decidable (x = y) for FVert kL kR. This qualified helper of the derived instance rejects different constructors, accepts matching nullary constructors and compares Fin indices within left or right. Its proposition uses Lean equality throughout."
+      "justification": "The generated equality procedure belongs to the FVert instance. It distinguishes the two indexed blocks and all six individual constructors and compares indices within the same block. Lean equality is unchanged."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableEqRVert.decEq",
       "kind": "shadows_library_name",
-      "justification": "This derived helper belongs to instDecidableEqRVert and returns Decidable (x = y) on RVert r. Mixed tags are unequal, hubs compare indices, and blocks compare both copy and local index. The suffix decEq introduces no new equality relation."
+      "justification": "The RVert instance derives equality by constructor and index data. Hubs and block vertices remain distinct, and block equality tests both indices. The qualified name leaves library equality intact."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelBlockGraph",
       "kind": "modulo_operator",
-      "justification": "inferInstanceAs requests Decidable (blockAdj k i j). Every residue in this proposition has divisor k, positive from i.isLt for i : Fin k. No arguments exist at k = 0."
+      "justification": "The instance decides blockAdj, including its complete case at four. The cyclic-step tests use the positive modulus supplied by the Fin k inputs."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelBlockGraph",
       "kind": "nat_truncating_sub",
-      "justification": "The inferred test for blockAdj works on i,j : Fin k. In each subtraction the shifted operand is at least k and the removed value is below k, so the reflected predicate uses the ordinary difference."
+      "justification": "The decision procedure uses the same padded subtractions as blockAdj. Each subtracted index is strictly below the added k."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph",
       "kind": "modulo_operator",
-      "justification": "Only left-left and right-right branches contain cyclic tests. Their divisors are respectively kL and kR, each positive from the Fin argument of that branch. Ports use plain label equality and middle incidences use constructor cases."
+      "justification": "The two within-block cases call the corresponding block adjacency procedures with their own positive index bounds. Port and middle incidences introduce no modular identifications."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelFamilyGraph",
       "kind": "nat_truncating_sub",
-      "justification": "The left branch adds kL before subtracting an index below kL. The right branch adds kR before subtracting an index below kR. Both orders stay positive even when the side sizes differ."
+      "justification": "Within a block the decision uses its own size, kL or kR, before subtracting an index below that size. No index is subtracted across blocks."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelHubGraph",
       "kind": "modulo_operator",
-      "justification": "The requested Decidable (hubAdj r i j) tests r modulo 4 and directed steps modulo ringH r. The literal 4 is positive and i : Fin (ringH r) supplies positivity of the other modulus."
+      "justification": "The instance decides hubAdj with the same residue-three exception and the same two tests for cyclic neighbors modulo the inhabited hub index size."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelHubGraph",
       "kind": "nat_truncating_sub",
-      "justification": "The reflected hubAdj proposition shifts each minuend by ringH r. Both subtrahends are values of Fin (ringH r), hence strictly smaller than the shift. No value is lost to truncation."
+      "justification": "Each subtraction in the hub test has a minuend at least ringH r and a subtrahend strictly below ringH r."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelRingBlockGraph",
       "kind": "modulo_operator",
-      "justification": "The reflected ringBlockAdj test uses % 4 for the residue branch and % ringB r for the two step exclusions. The latter divisor is r + 3 or r + 1, always positive. The deleted pair uses equality with ringQ r."
+      "justification": "The decision for ringBlockAdj tests the residue branch and cyclic neighbors modulo the block order. The missing pair {0,q} is excluded independently."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelRingBlockGraph",
       "kind": "nat_truncating_sub",
-      "justification": "For u,v : Fin (ringB r), each shifted value is at least ringB r and the opposite value is strictly below it. Thus both ordered subtractions in the adjacency test agree with integer subtraction."
+      "justification": "The local indices are in Fin (ringB r). Padding each difference by ringB r ensures the subtractions in the block test are exact."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelRingGraph",
       "kind": "modulo_operator",
-      "justification": "In both mixed branches j : Fin (ringH r) makes (j.val + 1) % ringH r a cyclic successor. The hub branch has the same positive modulus for its step test. The block branch delegates to ringBlockGraph with positive ringB r. All degree tests use divisor 4."
+      "justification": "The decision follows ringAdj. The mixed cases use successor modulo the hub order, which is positive for a supplied hub index. The internal cases use the respective hub and block tests."
     },
     {
       "declaration": "LineGraphPerfectMatchings.instDecidableRelRingGraph",
       "kind": "nat_truncating_sub",
-      "justification": "The hub-hub test subtracts a Fin value below ringH r after adding ringH r. The delegated block test uses the same bound with ringB r. The mixed successor adds one. In the theorem range 5 ≤ r also protects the r - 1 branch of ringH."
+      "justification": "The inherited padded subtractions use the matching Fin bounds in each internal adjacency test. The mixed successor adds one before taking a remainder."
     },
     {
       "declaration": "LineGraphPerfectMatchings.prevHub",
       "kind": "modulo_operator",
-      "justification": "The proof passed to Nat.mod_lt derives 0 < ringH r from 0 ≤ i.val and i.isLt. Reducing i.val + ringH r - 1 therefore returns the previous index, wrapping zero to ringH r - 1."
+      "justification": "For i in Fin h the modulus h is positive. The predecessor formula sends zero to h−1 and every positive i to i−1, as confirmed by prevHub_succ_mod."
     },
     {
       "declaration": "LineGraphPerfectMatchings.prevHub",
       "kind": "nat_truncating_sub",
-      "justification": "Existence of i : Fin (ringH r) gives 1 ≤ ringH r ≤ i.val + ringH r. Removing one is exact, including the boundary i.val = 0. Equality with one yields the intended zero."
+      "justification": "An index i in Fin h forces h≥1. Thus i+h−1 subtracts from at least one even when i=0."
     },
     {
       "declaration": "LineGraphPerfectMatchings.prop_f14count",
       "kind": "junk_value_api",
-      "justification": "FVert.equivSum 4 4 exhibits a finite vertex type. Its unordered pairs and edge subtype are finite. A line-graph subgraph is determined by a vertex subset and an adjacency relation on that finite edge type, with proof fields irrelevant. Each of the four Nat.card arguments is a subtype of this finite subgraph type, excluding the infinite-type fallback to zero. Perfect matchings are spanning, so no extra isolated-vertex choices multiply a pairing."
+      "justification": "Nat.card returns zero on infinite types. Here pmEquivEnumFactor identifies the total with finite enumerated factors, eqFixedMid gives finite products for each form and eqFail identifies the failures with their disjoint sum. All four counts are finite cardinalities."
     },
     {
       "declaration": "LineGraphPerfectMatchings.ringAdj",
       "kind": "modulo_operator",
-      "justification": "The mixed clauses use the same (j.val + 1) % ringH r in either order. The block copy index j : Fin (ringH r) ensures a positive modulus. This attaches its q endpoint to the next hub, including the last-to-zero join."
+      "justification": "The q end of block j joins hub (j+1) mod h. The index j in Fin h guarantees a positive modulus, so the last block joins hub zero."
     },
     {
       "declaration": "LineGraphPerfectMatchings.ringB",
       "kind": "modulo_operator",
-      "justification": "The literal divisor in r % 4 = 3 is positive. The branch returns r + 3 exactly in residue 3 and r + 1 for the other admitted residues 1 and 2. Both possible block orders are positive."
+      "justification": "Testing r modulo four selects order r+3 precisely in residue three and r+1 otherwise, as required for the two block constructions."
     },
     {
       "declaration": "LineGraphPerfectMatchings.ringBlockAdj",
       "kind": "modulo_operator",
-      "justification": "Modulus 4 selects the branch. For B = ringB r > 0 the two differences modulo B exclude ±1 when r % 4 = 3. The separate symmetric exclusion of {0, ringQ r} applies in both branches."
+      "justification": "The residue-three branch excludes both cyclic steps of size one modulo ringB r. Actual block indices imply positive order. The chord deletion is a separate test."
     },
     {
       "declaration": "LineGraphPerfectMatchings.ringBlockAdj",
       "kind": "nat_truncating_sub",
-      "justification": "With B = ringB r, u.val < B ≤ v.val + B and v.val < B ≤ u.val + B. Thus neither shifted difference can underflow, even when one local index is zero."
+      "justification": "Both block indices are strictly below b=ringB r. Consequently v+b−u and u+b−v compute exact padded differences."
     },
     {
       "declaration": "LineGraphPerfectMatchings.ringCutEdgeIn",
       "kind": "nat_truncating_sub",
-      "justification": "In the adjacency proof i.isLt yields 0 < ringH r and thus 1 ≤ i.val + ringH r. Nat.sub_add_cancel restores the shifted index after subtracting and adding one. Nat.mod_add_mod, Nat.add_mod_right and Nat.mod_eq_of_lt then identify the successor of prevHub with i. The bound 5 ≤ r also protects r - 1."
+      "justification": "The adjacency proof for the incoming cut repeats i+h−1 with i in Fin h. The bound h≥1 supplies Nat.sub_add_cancel, so the successor returns the current hub even at zero."
     },
     {
       "declaration": "LineGraphPerfectMatchings.ringH",
       "kind": "modulo_operator",
-      "justification": "The test r % 4 = 3 uses a fixed nonzero divisor. For 5 ≤ r and r % 4 ≠ 0 the plus branch gives r + 1 at residue 3 and the other branch gives r - 1 at residues 1 and 2."
+      "justification": "Modulo four selects h=r+1 exactly for residue three and h=r−1 otherwise. The latter branch also specifies the extended construction in the divisibility argument."
     },
     {
       "declaration": "LineGraphPerfectMatchings.ringH",
       "kind": "nat_truncating_sub",
-      "justification": "At r = 0 the total natural expression r - 1 saturates, and at r = 1 it is zero. Neither input satisfies 5 ≤ r. On the required range the subtraction is exact and leaves at least four hubs."
+      "justification": "Natural subtraction can truncate at r=0. The ring claims and the application to degrees divisible by four require r≥5, so r−1 is exact there."
     },
     {
       "declaration": "LineGraphPerfectMatchings.ringQ",
       "kind": "modulo_operator",
-      "justification": "With positive divisor 4 the residue-3 branch gives q = 2 < r + 3. The other branch gives q = 1 < r + 1 for 5 ≤ r. In both cases q differs from p = 0 and is a valid local label."
+      "justification": "The residue test chooses q=2 exactly for the complement construction and q=1 otherwise. For r≥5 both choices are distinct from zero and below the corresponding block order."
     },
     {
       "declaration": "LineGraphPerfectMatchings.thm_ring",
       "kind": "modulo_operator",
-      "justification": "The premise r % 4 ≠ 0 is precisely nondivisibility by 4 for natural r because the divisor is the positive numeral 4. Together with 5 ≤ r this gives all three specified classes. Even r governs only the final Eulerian implication."
+      "justification": "The modulus is the constant four. A nonzero remainder permits precisely residues one, two and three, including r=5 and the even case r=6."
     }
-  ]
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": []
 }

@@ -10,12 +10,17 @@ public import LineGraphPerfectMatchings
 /-!
 # Sanity Tests and Kernel-Bound Hypothesis-Satisfiability Witnesses (`LineGraphPerfectMatchings.Sanity`)
 
-Affirmative, negative, and planted-mutant definition tests for every custom `Defs`/`Spec`
-identifier (`IsEulerianGraph`, `IsP3Decomposition`, `HamCycleContains`, `HasPMHProperty`,
-`blockGraph`, `familyGraph`, `IsPortBlockForm`, `IsCrossedForm`, `IsMirrorForm`,
-`ringH`, `ringB`, `ringQ`, `hubGraph`, `ringBlockGraph`, `ringGraph`, `IsHubForm`), plus
-exact kernel-bound hypothesis-satisfiability witnesses (`∃ ..., True`) for every frozen theorem in
-`LineGraphPerfectMatchings.Spec`.
+Affirmative and negative tests of the definitions, with planted mutants for `blockGraph 5`
+and `ringH`. The tested definitions include
+`IsEulerianGraph`, `IsP3Decomposition`, `HamCycleContains`, `HasPMHProperty`,
+`blockGraph`, `familyGraph`, `ringH`, `ringB`, `ringQ`, `hubGraph`, `ringBlockGraph`,
+`ringGraph`, and `IsHubForm`. Three affirmative tests show that `L(F_14)` has matchings
+satisfying `IsPortBlockForm`, `IsCrossedForm`, and `IsMirrorForm`. Three negative tests show
+that the empty subgraph of `L(F_14)` fails each of them.
+The witness for `lem_run` uses a port-block matching on `L(F_14)`, and the witness for
+`lem_middle` uses a crossed matching on the same graph.
+This file also gives kernel-checked witnesses for the seven target statements in
+`Challenge.lean` with outer hypotheses.
 
 Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
@@ -210,7 +215,7 @@ def ringHMutant (r : ℕ) : ℕ := r - 1
 
 theorem mutant_ringH_rejected : ringH 7 = 8 ∧ ringHMutant 7 ≠ 8 := by decide
 
-/-! ## Exact kernel-bound hypothesis-satisfiability witnesses for all frozen `Spec` theorems -/
+/-! ## Witnesses for the seven target statements in `Challenge.lean` with outer hypotheses -/
 
 /-- Hypothesis-satisfiability witness for `lem_p3`: `K_4` is connected and has 6 (even) edges. -/
 theorem lem_p3_nonvacuous :
@@ -460,7 +465,7 @@ theorem lem_cut_nonvacuous :
 theorem thm_ring_nonvacuous : ∃ (r : ℕ) (_ : 5 ≤ r) (_ : r % 4 ≠ 0), True :=
   ⟨5, Nat.le_refl 5, by decide, trivial⟩
 
-/-! ## Complete affirmative & negative definition calibration tests for every custom `Spec` constant -/
+/-! ## Additional affirmative and negative tests of the definitions in `Defs.lean` -/
 
 theorem isP3Decomp_c4_aff : ∃ M, IsP3Decomposition c4Graph M :=
   c4_lineGraph_has_PMH.1
@@ -476,6 +481,19 @@ theorem not_all_crossed_hamCycleContains :
   intro h
   obtain ⟨M, hM⟩ := (thm_Fn 4 4 (Nat.le_refl 4) (Nat.le_refl 4)).2.2.2.2.2.2.1
   exact lem_middle 4 4 (Nat.le_refl 4) (Nat.le_refl 4) M (Or.inl hM) (h M hM)
+
+theorem isCrossedForm_f14_aff :
+    ∃ M, IsCrossedForm 4 4 (Nat.le_refl 4) (Nat.le_refl 4) M :=
+  (thm_Fn 4 4 (Nat.le_refl 4) (Nat.le_refl 4)).2.2.2.2.2.2.1
+
+theorem isMirrorForm_f14_aff :
+    ∃ M, IsMirrorForm 4 4 (Nat.le_refl 4) (Nat.le_refl 4) M :=
+  (thm_Fn 4 4 (Nat.le_refl 4) (Nat.le_refl 4)).2.2.2.2.2.2.2.1
+
+theorem isPortBlockForm_f14_aff :
+    ∃ M, IsPortBlockForm 4 4 (Nat.le_refl 4) (Nat.le_refl 4) M := by
+  obtain ⟨M, h⟩ := isCrossedForm_f14_aff
+  exact ⟨M, h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩
 
 theorem bot_not_portBlockForm :
     ¬ IsPortBlockForm 4 4 (Nat.le_refl 4) (Nat.le_refl 4) (⊥ : (familyGraph 4 4).lineGraph.Subgraph) :=
@@ -676,5 +694,40 @@ theorem isHubForm_5_aff : ∃ M, IsHubForm 5 (Nat.le_refl 5) M :=
 
 theorem isHubForm_bot_neg : ¬ IsHubForm 5 (Nat.le_refl 5) (⊥ : (ringGraph 5).lineGraph.Subgraph) :=
   fun h => h.2.1 ⟨0, by decide⟩
+
+/-! ## Tests for `Limits.lean` -/
+
+theorem insideEdges_block4_aff :
+    (⟨s(0, 1), by decide⟩ : (blockGraph 4).edgeSet) ∈ insideEdges (blockGraph 4) {0, 1} := by
+  simp [insideEdges]
+theorem insideEdges_block4_neg :
+    ¬ (⟨s(1, 2), by decide⟩ : (blockGraph 4).edgeSet) ∈ insideEdges (blockGraph 4) {0, 1} := by
+  simp [insideEdges]
+theorem crossingEdges_block4_aff :
+    (⟨s(1, 2), by decide⟩ : (blockGraph 4).edgeSet) ∈ crossingEdges (blockGraph 4) {0, 1} := by
+  simp [crossingEdges]
+theorem crossingEdges_block4_neg :
+    ¬ (⟨s(0, 1), by decide⟩ : (blockGraph 4).edgeSet) ∈ crossingEdges (blockGraph 4) {0, 1} := by
+  simp [crossingEdges]
+
+/-- Hypothesis-satisfiability witness for `two_edge_cut_parity` with a perfect matching: a block of
+the `8`-regular graph `ringGraph 8`. -/
+theorem two_edge_cut_parity_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj)
+      (r : ℕ) (_ : G.IsRegularOfDegree r) (_ : 4 ∣ r) (X : Finset V)
+      (_ : (crossingEdges G (X : Set V)).ncard = 2)
+      (M : G.lineGraph.Subgraph) (_ : M.IsPerfectMatching), True := by
+  have h8 : 5 ≤ 8 := by decide
+  have heven : Even (ringGraph 8).edgeFinset.card := by
+    have hsum := (ringGraph 8).sum_degrees_eq_twice_card_edges
+    have hcard : Fintype.card (RVert 8) = 70 := by
+      rw [Fintype.card_congr (RVert.equivSum 8)]
+      simp [ringH, ringB]
+    rw [Finset.sum_congr rfl (fun v _ => ringGraph_regular h8 v), Finset.sum_const,
+      Finset.card_univ, hcard, smul_eq_mul] at hsum
+    exact ⟨140, by omega⟩
+  obtain ⟨M, hM⟩ := lem_p3 (ringGraph 8) (ringGraph_connected h8) heven
+  exact ⟨RVert 8, inferInstance, inferInstance, ringGraph 8, inferInstance, 8,
+    ringGraph_regular h8, ⟨2, rfl⟩, _, ringBlock_crossing_ncard h8 ⟨0, ringH_pos h8⟩, M, hM, trivial⟩
 
 end LineGraphPerfectMatchings.Sanity

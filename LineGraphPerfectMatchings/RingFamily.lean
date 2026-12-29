@@ -1201,7 +1201,7 @@ theorem exists_hubForm {r : ℕ} (hr5 : 5 ≤ r) (hr4 : r % 4 ≠ 0) :
         rw [SimpleGraph.mem_edgeSet] at he
         exact ⟨rfl, he⟩⟩
   -- For every edge `e` of `ringGraph r`, uniquely classify it as hub, block, cutIn, or cutOut
-  -- and define an involution `σ : (ringGraph r).edgeSet → (ringGraph r).edgeSet`.
+  -- and define the matching relation directly using hub and block partners and the paired cut edges.
   classical
   have hMH_u := Subgraph.isPerfectMatching_iff.mp hMH
   have hMB_u := Subgraph.isPerfectMatching_iff.mp hMB
@@ -1999,7 +1999,9 @@ theorem thm_ring (r : ℕ) (hr5 : 5 ≤ r) (hr4 : r % 4 ≠ 0) :
   have heul : Even r → IsEulerianGraph (ringGraph r) := ringGraph_eulerian_of_even hr5
   exact ⟨hreg, hham, hev, hex, hfail, hnoPMH, heul⟩
 
-/-- Corollary 3 (`cor:problems`): Problems 11 and 12 of Abreu et al. (EJC 2021) have the answer no. -/
+/-- Corollary 3 (`cor:problems`): Problems 11 and 12 of Abreu et al. (EJC 2021) have the answer no.
+The clause for `r ≥ 5` states that the graph is connected and has more than two vertices, as both
+problems assume. -/
 theorem cor_problems :
     (∀ n : ℕ, 14 ≤ n →
       ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
@@ -2007,6 +2009,7 @@ theorem cor_problems :
         G.IsEdgeConnected 4 ∧ Even G.edgeFinset.card ∧ ¬ HasPMHProperty G.lineGraph) ∧
     (∀ r : ℕ, 5 ≤ r → r % 4 ≠ 0 →
       ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
+        2 < Fintype.card V ∧ G.Connected ∧
         G.IsRegularOfDegree r ∧ G.IsHamiltonian ∧ Even G.edgeFinset.card ∧
         (Even r → IsEulerianGraph G) ∧ ¬ HasPMHProperty G.lineGraph) ∧
     (∀ kL kR : ℕ, 4 ≤ kL → 4 ≤ kR →
@@ -2029,12 +2032,18 @@ theorem cor_problems :
       by omega, hreg, hham, heul, hec, ⟨4 + (n - 10) + 6, by omega⟩, hnoPMH⟩
   have hpart2 : ∀ r : ℕ, 5 ≤ r → r % 4 ≠ 0 →
       ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
+        2 < Fintype.card V ∧ G.Connected ∧
         G.IsRegularOfDegree r ∧ G.IsHamiltonian ∧ Even G.edgeFinset.card ∧
         (Even r → IsEulerianGraph G) ∧ ¬ HasPMHProperty G.lineGraph := by
     intro r hr5 hr4
     obtain ⟨hreg, hham, hev, _, _, hnoPMH, heul⟩ := thm_ring r hr5 hr4
+    obtain ⟨p, hp⟩ := ringGraph_hamiltonianCycle hr5
+    have hcard : 2 < Fintype.card (RVert r) := by
+      have h3 := hp.isCycle.three_le_length
+      rw [hp.length_eq] at h3
+      exact h3
     exact ⟨RVert r, inferInstance, inferInstance, ringGraph r, inferInstance,
-      hreg, hham, hev, heul, hnoPMH⟩
+      hcard, ringGraph_connected hr5, hreg, hham, hev, heul, hnoPMH⟩
   have hpart3 : ∀ kL kR : ℕ, 4 ≤ kL → 4 ≤ kR →
       (familyGraph kL kR).IsHamiltonian ∧ IsEulerianGraph (familyGraph kL kR) ∧
       Even (familyGraph kL kR).edgeFinset.card ∧

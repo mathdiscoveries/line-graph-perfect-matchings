@@ -16,17 +16,19 @@ public import Mathlib.Data.Fintype.Prod
 public import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
-# Frozen Target Statements (`LineGraphPerfectMatchings.Spec`)
+# Frozen Target Statements (`Challenge.lean`, module `Challenge`, namespace `LineGraphPerfectMatchings`)
 
 Self-contained frozen specification (Mathlib imports only, zero project imports) matching
 all 9 claims of Draft 1 (`hughes-line-graph-perfect-matchings-draft1.tex`, `trust-boundary.json`):
 
 1. `lem_p3` (Lemma 5): every finite connected graph of even size has a P3-decomposition.
 2. `lem_paths` (Lemma 6): for every `k ≥ 4`, `B_k` splits into two edge-disjoint Hamiltonian paths.
-3. `lem_run` (Lemma 7): each side of `F(k_L, k_R)` forms one stretch of any Hamiltonian cycle of `L(F)` through a crossed or mirror matching.
+3. `lem_run` (Lemma 7) gives one stretch per side for any Hamiltonian cycle of `L(F)` containing a matching of port-block form, including crossed and mirror matchings.
 4. `lem_middle` (Lemma 8): no Hamiltonian cycle of `L(F)` contains a crossed or mirror matching.
 5. `thm_Fn` (Theorem 1): full structure and failure theorem for `F(k_L, k_R)` (`k_L, k_R ≥ 4`).
-6. `lem_cut` (Lemma 9): across a two-edge cut, every Hamiltonian cycle of `L(G)` traverses each side in one stretch.
+6. `lem_cut` (Lemma 9) gives one stretch of internal edges per side in every Hamiltonian
+   cycle of `L(G)` when deleting two distinct edges of a finite simple graph `G` leaves exactly
+   two components, each containing an edge.
 7. `thm_ring` (Theorem 2): full structure and failure theorem for `R_r` (`r ≥ 5`, `4 ∤ r`).
 8. `cor_problems` (Corollary 3): Problems 11 and 12 of Abreu et al. (EJC 2021) have the answer no.
 9. `prop_f14count` (Proposition 4): `L(F_14)` has exactly 353,280 perfect matchings, and exactly 128 lie in no Hamiltonian cycle (64 crossed and 64 mirror).
@@ -646,7 +648,7 @@ theorem lem_run (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR)
         (FVert.portR1 ∈ (b : Sym2 (FVert kL kR)) ∧ FVert.portR0 ∈ (a : Sym2 (FVert kL kR))))) := by
   sorry
 
-/-- Lemma 8 (`lem:middle`): Under the hypotheses of Lemma 7, no Hamiltonian cycle of
+/-- Lemma 8 (`lem:middle`): For `k_L, k_R ≥ 4`, no Hamiltonian cycle of
 `L(F(k_L, k_R))` contains a perfect matching of crossed or mirror form. -/
 theorem lem_middle (kL kR : ℕ) (hkL : 4 ≤ kL) (hkR : 4 ≤ kR)
     (M : (familyGraph kL kR).lineGraph.Subgraph)
@@ -708,7 +710,7 @@ theorem thm_ring (r : ℕ) (hr5 : 5 ≤ r) (hr4 : r % 4 ≠ 0) :
 
 /-- Corollary 3 (`cor:problems`): Problems 11 and 12 of Abreu et al. (EJC 2021) have the answer no:
 - Problem 11: counterexamples exist for `r = 4` on every order `n ≥ 14`, and for every `r ≥ 5`
-  not divisible by `4`;
+  not divisible by `4` there is a connected one of order greater than two;
 - Problem 12: counterexamples exist (every `F(k_L, k_R)` with `k_L, k_R ≥ 4` and every `R_r`
   with `r ≥ 5`, `r` even, `4 ∤ r` is Eulerian, Hamiltonian, of even size, with `¬ HasPMHProperty L(G)`). -/
 theorem cor_problems :
@@ -718,6 +720,7 @@ theorem cor_problems :
         G.IsEdgeConnected 4 ∧ Even G.edgeFinset.card ∧ ¬ HasPMHProperty G.lineGraph) ∧
     (∀ r : ℕ, 5 ≤ r → r % 4 ≠ 0 →
       ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
+        2 < Fintype.card V ∧ G.Connected ∧
         G.IsRegularOfDegree r ∧ G.IsHamiltonian ∧ Even G.edgeFinset.card ∧
         (Even r → IsEulerianGraph G) ∧ ¬ HasPMHProperty G.lineGraph) ∧
     (∀ kL kR : ℕ, 4 ≤ kL → 4 ≤ kR →
