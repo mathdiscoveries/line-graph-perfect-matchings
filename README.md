@@ -1,4 +1,4 @@
-# Line Graphs Without PMH Property (Abreu et al. EJC 2021 Probs 11-12)
+# Line Graphs Without the PMH Property
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
